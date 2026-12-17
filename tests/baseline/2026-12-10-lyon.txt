@@ -73,6 +73,8 @@ AGT
 Seuil
 J6
 FB2
+DEP-A
+DEP-B
 + Autres séances (7)
 ?
 🏋️ Z2
@@ -121,6 +123,8 @@ AGT
 Seuil
 J6
 FB2
+DEP-A
+DEP-B
 + Autres séances (7)
 ?
 🏋️ Z2
@@ -194,6 +198,8 @@ AGT
 Seuil
 J6
 FB2
+DEP-A
+DEP-B
 + Autres séances (7)
 ?
 🏋️ Z2 long
@@ -565,4 +571,312 @@ Set 2
 #### FB-A INTROUVABLE
 #### FB-B INTROUVABLE
 #### FB-C INTROUVABLE
+#### DEP-A cursor=pointer
+🏋️ DEP-A
+⏱ Séance minimum (~25 min)
+Journée chargée ? 4 exercices clés au lieu de la séance complète.
+●
+Pseudo lancer rotationnel élastique
+Pseudo lancer élastique
+Pompe explosive
+?
+RAPPEL PUISSANCE
+FORMAT
+3×5/côté
+REPOS
+60 s
+RPE CIBLE
+vitesse max · récup complète
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Split squat, pied avant surélevé
+?
+SQUAT UNILATERAL
+FORMAT
+4×8-12/jambe, descente 3 s, pause 1 s
+REPOS
+60 s/côté
+RPE CIBLE
+RIR 1-2 — G d'abord
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
+Set 4
++Série
+●
+Pompes (poignées)
+?
+PUSH HORIZONTAL
+FORMAT
+4×max-2, descente 3 s
+REPOS
+superset TRX row · 60-90 s
+RPE CIBLE
+RIR 1-2
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
+Set 4
++Série
+●
+TRX Row
+?
+TIRAGE HORIZONTAL
+FORMAT
+4×8-12, pieds avancés jusqu'à RIR 1-2
+REPOS
+superset pompes · 60-90 s
+RPE CIBLE
+RIR 1-2
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
+Set 4
++Série
+●
+TRX leg curl BFR
+ISCHIOS
+FORMAT
+3×8-12, montée 1 jambe ou excentrique lent
+REPOS
+60 s
+RPE CIBLE
+RIR 2
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Face Pull élastique
+?
+PROPHYLAXIE EPAULE
+FORMAT
+3×15
+REPOS
+enchaîné
+RPE CIBLE
+5/10
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Roue abdominale (ab wheel)
+?
+ANTI EXTENSION
+FORMAT
+3×6-10 (amplitude courte au début)
+REPOS
+enchaîné
+RPE CIBLE
+contrôle
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Nuque ISO élastique (4 directions)
+?
+COU
+FORMAT
+2×4 directions × 10 s
+REPOS
+30 s
+RPE CIBLE
+5-6/10
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+
+#### DEP-B cursor=pointer
+🏋️ DEP-B
+⏱ Séance minimum (~25 min)
+Journée chargée ? 4 exercices clés au lieu de la séance complète.
+●
+Pompe explosive / clap push-up
+Pseudo lancer élastique
+Pompe explosive
+?
+RAPPEL PUISSANCE (OPTIONNEL)
+FORMAT
+3×4 (mains au sol ou sur poignées sans décoller si poignet sensible)
+REPOS
+60 s
+RPE CIBLE
+vitesse max · récup complète
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Good Morning élastique
+HINGE
+FORMAT
+4×10-15, pause 2 s en bas
+REPOS
+60 s
+RPE CIBLE
+RIR 1-2
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
+Set 4
++Série
+●
+Split squat, pied avant surélevé
+?
+SQUAT UNILATERAL
+FORMAT
+3×10/jambe, pied avant surélevé, descente 3 s
+REPOS
+45 s/côté
+RPE CIBLE
+RIR 2 — G d'abord
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+TRX Row
+?
+TIRAGE HORIZONTAL
+FORMAT
+3×6-10/bras (TRX 1 bras) ou 4×10 à 2 bras
+REPOS
+60 s
+RPE CIBLE
+RIR 1-2
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+PUSH VERTICAL
+⚠ Indisponible — Matériel manquant : Kettlebell(s)
+CARRY
+⚠ Indisponible — Matériel manquant : Kettlebell(s)
+●
+Clamshell renforcé (substitut Copenhagen nomade)
+ADDUCTEURS
+FORMAT
+2×12-15/côté
+REPOS
+enchaîné
+RPE CIBLE
+5-6/10
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+Pallof press élastique
+Pallof press
+Pallof half-kneeling
+Pallof appui décalé
+?
+ANTI-ROTATION
+FORMAT
+3×10-12/côté
+REPOS
+enchaîné
+RPE CIBLE
+contrôle
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Planche latérale (side plank)
+?
+PLANCHE LATERALE
+FORMAT
+2×30-45 s/côté
+REPOS
+enchaîné
+RPE CIBLE
+contrôle
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+Rotation externe élastique
+?
+PROPHYLAXIE EPAULE
+FORMAT
+2×12/côté
+REPOS
+enchaîné
+RPE CIBLE
+5/10
+🌙 DÉLOAD — séries de travail ÷2, charge et technique INCHANGÉES. Sautent en premier : WC glyco, BFR, volume accessoire.
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+
 ERRS []

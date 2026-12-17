@@ -4081,7 +4081,7 @@ input,select,textarea{box-sizing:border-box}
 {
   "meta": {
     "nom": "Be Ready — Templates de séance",
-    "version": "2.2",
+    "version": "2.3",
     "description": "Couche intermédiaire entre le catalogue d'exercices (exercices individuels) et le moteur de l'app (choix du jour). Chaque type de séance définit ses créneaux (slots) : quelle(s) qualité(s) et catégorie(s) du catalogue chaque slot doit couvrir. L'app résout ensuite chaque slot en un exercice concret selon la fenêtre active (matériel dispo) et les contre-indications du jour, en suivant la chaîne de substituts du catalogue.",
     "regle_bascule": "v4.1 (30/08/2026) — LE GATE DES 28 JOURS EST ABROGÉ. Arbre D : le type de semaine se détermine par le MATÉRIEL disponible, pas par la durée du séjour ; Arbre E : la durée ne décide plus que de la FORME de progression (vague 3+1 si ≥4 semaines connues à l'avance, sinon semaine-type répétée sans vague). Aucune séance n'est verrouillée par la durée de fenêtre : le seul filtre réel est le matériel (windows_ok du catalogue, croisé avec le matériel coché dans l'app) et les contre-indications du jour. Le code applique déjà cette règle (moteurBlocQualiteActive() renvoie true en permanence) ; c'est ce texte qui décrivait encore l'ancienne règle. Le champ 'semaine_classique' de chaque session_type est DÉPRÉCIÉ et neutralisé (toutes les valeurs passées à true) : il est conservé pour compatibilité, il ne doit plus servir à décider quoi que ce soit.",
     "changelog_v1_2": "v1.2 (31/08/2026, chantier 46) — trois corrections, toutes issues de décisions déjà validées par J mais jamais descendues jusqu'à la couche qui pilote la séance réelle. ① CRÉNEAU HINGE LOURD DE FB2 : l'exercice de référence était la trap bar et la note disait « SDT LOURD … Trap bar / DL / RDL au sélecteur ». Le mouvement de référence est le RDL hanches hautes barre du sol (Hinge Lift MTI) ; la trap bar reste au sélecteur à la maison ; le soulevé de terre conventionnel est sorti du sélecteur. ② T2 EN FINISHER DE LA VO2max : l'arbitrage 18 a été validé par J le 30/08 et intégré au programme en v4_68 — l'app ne le portait nulle part, la séance J1 était donc incomplète. Slot ajouté (optionnel, ~4 min). ③ Le statut de la séance T1/T2 disait « remplacé par Portage 2 », ce qui n'est plus vrai que pour T1. Corrigé.",
@@ -4095,7 +4095,8 @@ input,select,textarea{box-sizing:border-box}
     "changelog_v1_9": "v1.9 (17/12/2026, v4.35) — BLOC RECONSTRUCTION (programme v6_00) : ajout de FB3 (haut du corps, portages, puissance rotationnelle, nuque) ; FB2 : hinge lourd par défaut = trap bar (prise neutre, poignet), le RDL reste au sélecteur. Pendant le bloc, les formats des mouvements principaux viennent de la phase (calibrage / construction / test), pas du créneau.",
     "changelog_v2_0": "v2.0 (17/12/2026, v4.38) — BLOC RECONSTRUCTION, audit de J : FB1/FB2 étaient des compromis d'entretien (militaire OU row, pas les deux ; une seule exposition par pattern sur plusieurs mouvements). Trois séances dédiées au bloc : FB-A (squat · poussée horizontale · tirage vertical lesté), FB-B (hinge · poussée verticale · tirage vertical en volume · unilatéral), FB-C (hinge en volume · poussée inclinée · poussée verticale · tirage horizontal · portages · cou). Chaque pattern reçoit DEUX expositions par semaine. FB3 (créée le matin même) est supprimée. FB1 et FB2 restent intactes pour les semaines à 2 full-body, hors bloc.",
     "changelog_v2_1": "v2.1 (17/12/2026, v4.39) — FB-A : banc à lombaires (back extension) facultatif, 2×12-15 lent — endurance des érecteurs pour le travail de ferme, 3e contact léger du hinge sans charge de préhension. La presse reste au sélecteur du squat (pas de créneau : le genou est le facteur limitant pendant la reprise de course).",
-    "changelog_v2_2": "v2.2 (17/12/2026, v4.40) — demande de J : FB-B, l'unilatéral devient la presse à jambes 1 jambe (3×8-10/jambe, G d'abord, la G fixe la charge de la D) — charge guidée et mesurable sur chaque jambe, sans prise d'haltères (poignet) ni limite d'équilibre, pour combler l'asymétrie G/D. Le Bulgarian n'est pas supprimé : il passe en FB-C, léger (2×8/jambe, tempo 3 s), pour garder son rôle propre — le contrôle du genou en appui instable (note du catalogue : la presse complète le Bulgarian sans le remplacer)."
+    "changelog_v2_2": "v2.2 (17/12/2026, v4.40) — demande de J : FB-B, l'unilatéral devient la presse à jambes 1 jambe (3×8-10/jambe, G d'abord, la G fixe la charge de la D) — charge guidée et mesurable sur chaque jambe, sans prise d'haltères (poignet) ni limite d'équilibre, pour combler l'asymétrie G/D. Le Bulgarian n'est pas supprimé : il passe en FB-C, léger (2×8/jambe, tempo 3 s), pour garder son rôle propre — le contrôle du genou en appui instable (note du catalogue : la presse complète le Bulgarian sans le remplacer).",
+    "changelog_v2_3": "v2.3 (17/12/2026, v4.41) — PROGRAMME DÉPLACEMENT (demande de J, programme v6_06 §7 bis) : DEP-A et DEP-B, construites pour le matériel qui part TOUJOURS (TRX, poignées, roue, élastiques) ; KB 12-24 kg en option au sélecteur ; salle complète = FB-A / FB-B. Sans plaques balistiques (test éventuel par J plus tard). La charge progresse par l'unilatéral, le tempo, les pauses et la tension d'élastique. Formats propres (format_libre) : la phase du bloc ne les écrase pas."
   },
   "session_types": [
     {
@@ -5125,6 +5126,212 @@ input,select,textarea{box-sizing:border-box}
       ]
     },
     {
+      "id": "dep_a",
+      "nom": "DEP-A",
+      "frequence_cible": "1x/semaine en déplacement (D0/D1)",
+      "semaine_classique": false,
+      "eligible_bloc_qualite": true,
+      "qualites_prioritaires": [
+        "force_max"
+      ],
+      "objectif": "DEP-A — DÉPLACEMENT · SQUAT UNILATÉRAL · POUSSÉE · TIRAGE HORIZONTAL (programme v6_06 §7 bis).\nMatériel D0 : TRX, poignées, roue, élastiques. Avec KB (D1) : choisir la variante KB au sélecteur (goblet, row bûcheron, swing).\nSans charge, l'intensité vient du TEMPO (descente 3 s, pause 1 s en bas) et de l'unilatéral : la dernière répétition de chaque série doit être dure (RIR 1-2).\nProgression : +1-2 répétitions par série, puis tempo plus lent, puis variante plus dure. ≈ 40-45 min en chambre.",
+      "slots": [
+        {
+          "role": "rappel_puissance",
+          "category": "gainage",
+          "exercice_pref": "pseudo_lancer_rot_elastique",
+          "obligatoire": true,
+          "format_fixe": "3×5/côté",
+          "rpe_fixe": "vitesse max · récup complète",
+          "repos": "60 s",
+          "format_libre": true
+        },
+        {
+          "role": "squat_unilateral",
+          "category": "bas_force",
+          "exercice_pref": "split_squat_surelev",
+          "obligatoire": true,
+          "format_fixe": "4×8-12/jambe, descente 3 s, pause 1 s",
+          "rpe_fixe": "RIR 1-2 — G d'abord",
+          "repos": "60 s/côté",
+          "format_libre": true
+        },
+        {
+          "role": "push_horizontal",
+          "category": "haut_force",
+          "exercice_pref": "pompes_poignees",
+          "obligatoire": true,
+          "format_fixe": "4×max-2, descente 3 s",
+          "rpe_fixe": "RIR 1-2",
+          "repos": "superset TRX row · 60-90 s",
+          "format_libre": true
+        },
+        {
+          "role": "tirage_horizontal",
+          "category": "haut_force",
+          "exercice_pref": "trx_row",
+          "obligatoire": true,
+          "format_fixe": "4×8-12, pieds avancés jusqu'à RIR 1-2",
+          "rpe_fixe": "RIR 1-2",
+          "repos": "superset pompes · 60-90 s",
+          "format_libre": true
+        },
+        {
+          "role": "ischios",
+          "category": "bas_force",
+          "exercice_pref": "trx_leg_curl",
+          "obligatoire": true,
+          "format_fixe": "3×8-12, montée 1 jambe ou excentrique lent",
+          "rpe_fixe": "RIR 2",
+          "repos": "60 s",
+          "format_libre": true
+        },
+        {
+          "role": "prophylaxie_epaule",
+          "category": "prophylaxie_epaule",
+          "exercice_pref": "face_pull",
+          "obligatoire": true,
+          "format_fixe": "3×15",
+          "rpe_fixe": "5/10",
+          "repos": "enchaîné",
+          "format_libre": true
+        },
+        {
+          "role": "anti_extension",
+          "category": "gainage",
+          "exercice_pref": "ab_wheel",
+          "obligatoire": true,
+          "format_fixe": "3×6-10 (amplitude courte au début)",
+          "rpe_fixe": "contrôle",
+          "repos": "enchaîné",
+          "format_libre": true
+        },
+        {
+          "role": "cou",
+          "category": "haut_iso_volume",
+          "exercice_pref": "nuque_iso_elastique",
+          "obligatoire": true,
+          "format_fixe": "2×4 directions × 10 s",
+          "rpe_fixe": "5-6/10",
+          "repos": "30 s",
+          "format_libre": true
+        }
+      ]
+    },
+    {
+      "id": "dep_b",
+      "nom": "DEP-B",
+      "frequence_cible": "1x/semaine en déplacement (D0/D1)",
+      "semaine_classique": false,
+      "eligible_bloc_qualite": true,
+      "qualites_prioritaires": [
+        "force_max"
+      ],
+      "objectif": "DEP-B — DÉPLACEMENT · HINGE · POUSSÉE EXPLOSIVE · TIRAGE UNILATÉRAL · GAINAGE (programme v6_06 §7 bis).\nAvec KB (D1) : KB RDL au lieu du good morning élastique, press KB 1 bras en plus si le poignet le tolère, suitcase/farmer dans le couloir ou le parking.\nTempo et pauses comme DEP-A. ≈ 40-45 min.",
+      "slots": [
+        {
+          "role": "rappel_puissance",
+          "category": "haut_force",
+          "exercice_pref": "pompe_explosive",
+          "obligatoire": false,
+          "format_fixe": "3×4 (mains au sol ou sur poignées sans décoller si poignet sensible)",
+          "rpe_fixe": "vitesse max · récup complète",
+          "repos": "60 s",
+          "format_libre": true
+        },
+        {
+          "role": "hinge",
+          "category": "bas_force",
+          "exercice_pref": "good_morning_elastique",
+          "obligatoire": true,
+          "format_fixe": "4×10-15, pause 2 s en bas",
+          "rpe_fixe": "RIR 1-2",
+          "repos": "60 s",
+          "format_libre": true
+        },
+        {
+          "role": "squat_unilateral",
+          "category": "bas_force",
+          "exercice_pref": "split_squat_surelev",
+          "obligatoire": true,
+          "format_fixe": "3×10/jambe, pied avant surélevé, descente 3 s",
+          "rpe_fixe": "RIR 2 — G d'abord",
+          "repos": "45 s/côté",
+          "format_libre": true
+        },
+        {
+          "role": "tirage_horizontal",
+          "category": "haut_force",
+          "exercice_pref": "trx_row",
+          "obligatoire": true,
+          "format_fixe": "3×6-10/bras (TRX 1 bras) ou 4×10 à 2 bras",
+          "rpe_fixe": "RIR 1-2",
+          "repos": "60 s",
+          "format_libre": true
+        },
+        {
+          "role": "push_vertical",
+          "category": "haut_force",
+          "exercice_pref": "kb_press_militaire",
+          "obligatoire": false,
+          "format_fixe": "3×6-8/bras (si KB et poignet OK)",
+          "rpe_fixe": "RIR 2",
+          "repos": "60 s",
+          "format_libre": true
+        },
+        {
+          "role": "carry",
+          "category": "bas_force",
+          "exercice_pref": "suitcase_carry",
+          "obligatoire": false,
+          "format_fixe": "3 × 30-40 m/côté (si KB)",
+          "rpe_fixe": "aucune inclinaison",
+          "repos": "60 s",
+          "format_libre": true
+        },
+        {
+          "role": "adducteurs",
+          "category": "prophylaxie_genou_pied",
+          "exercice_pref": "clamshell_renforce",
+          "obligatoire": true,
+          "format_fixe": "2×12-15/côté",
+          "rpe_fixe": "5-6/10",
+          "repos": "enchaîné",
+          "format_libre": true
+        },
+        {
+          "role": "anti_rotation",
+          "category": "gainage",
+          "exercice_pref": "pallof_press",
+          "obligatoire": true,
+          "format_fixe": "3×10-12/côté",
+          "rpe_fixe": "contrôle",
+          "repos": "enchaîné",
+          "format_libre": true
+        },
+        {
+          "role": "planche_laterale",
+          "category": "gainage",
+          "exercice_pref": "side_plank",
+          "obligatoire": true,
+          "format_fixe": "2×30-45 s/côté",
+          "rpe_fixe": "contrôle",
+          "repos": "enchaîné",
+          "format_libre": true
+        },
+        {
+          "role": "prophylaxie_epaule",
+          "category": "prophylaxie_epaule",
+          "exercice_pref": "rotation_ext_epaule",
+          "obligatoire": true,
+          "format_fixe": "2×12/côté",
+          "rpe_fixe": "5/10",
+          "repos": "enchaîné",
+          "format_libre": true
+        }
+      ]
+    },
+    {
       "id": "wc_glyco",
       "nom": "WC glyco",
       "frequence_cible": "1x/semaine — filière glycolytique (« ça brûle »)",
@@ -5469,8 +5676,8 @@ input,select,textarea{box-sizing:border-box}
 <script id="moteur-periodisation-data" type="application/json">{
   "meta": {
     "nom": "Be Ready — Périodisation bloc qualité",
-    "version": "4.5",
-    "description": "Cycle appliqué automatiquement (le bloc qualité est TOUJOURS actif depuis l'abrogation du gate des 28 jours — Arbre D : c'est le matériel qui décide, pas la durée ; résidu de texte corrigé le 31/08, v4.3), sauf si un focus manuel est choisi (force / puissance / préparation tests / semaine tests), qui prime toujours sur le calcul automatique. Pas de semaine d'adaptation : la puissance suit toujours une semaine de déload de force donc n'a pas besoin de réadaptation, et la force est travaillée toute l'année donc n'en a pas besoin non plus. Chaque bloc de 4 semaines = 3 semaines progressives (léger -> modéré -> pic) sur UNE qualité, puis 1 semaine de déload avant de rebasculer sur l'autre qualité. semaine_du_cycle = floor((jours_ecoules_depuis_debut_fenetre - offset_readaptation) / 7) % 4 + 1, offset_readaptation = 7 j par defaut (Arbre E : la 1re semaine de retour est une READAPTATION hors vague, la vague demarre au jour 8). v4.1: la formule 'cycle_index pair -> force, impair -> puissance' est ABROGEE et retiree -- elle contredisait la regle ci-dessous. Le cycle automatique reste TOUJOURS en bloc Force (pas d'alternance auto vers Puissance) -- Puissance est disponible uniquement via le focus manuel, quand la personne juge que cluster/PAP est approprie ce jour-la (pas de risque poignet/genou). L'aerobie_seuil ne recoit plus de protocole de cycle (Seuil/VO2max progressent par duree/regularite, pas par top-set/cluster, cf manuel). v4.2 (17/12/2026) — BLOC RECONSTRUCTION 21/12/2026 → 07/02/2027 (programme v6_00) : cycles.reconstruction, daté. Pendant ces dates (sans focus manuel), il remplace le cycle Force automatique : calibrage RIR 3, construction RIR 2, semaine de tests 3RM. Raison : trois mois sans séance de force (dernière le 20/09) — on ne maintient pas ce qui est perdu. v4.3 (17/12/2026) — S1 du bloc décalée (lundi 21/12 sans séance, rendez-vous de J) ; champ « jours » par semaine (séance proposée par défaut, lundi → dimanche) ; 3e vélo Z2 facultatif après FB2 (demande de J). v4.4 (17/12/2026) — S1 : FB3 passe au dimanche (après la course) pour ne pas suivre FB2 la veille (poussée, tirage et préhension répétés). v4.5 (17/12/2026) — séances du bloc renommées FB-A / FB-B / FB-C (audit de J : deux expositions par pattern) ; semaine de tests : lun 3RM Zercher + bench + tractions max, jeu 3RM trap bar."
+    "version": "4.6",
+    "description": "Cycle appliqué automatiquement (le bloc qualité est TOUJOURS actif depuis l'abrogation du gate des 28 jours — Arbre D : c'est le matériel qui décide, pas la durée ; résidu de texte corrigé le 31/08, v4.3), sauf si un focus manuel est choisi (force / puissance / préparation tests / semaine tests), qui prime toujours sur le calcul automatique. Pas de semaine d'adaptation : la puissance suit toujours une semaine de déload de force donc n'a pas besoin de réadaptation, et la force est travaillée toute l'année donc n'en a pas besoin non plus. Chaque bloc de 4 semaines = 3 semaines progressives (léger -> modéré -> pic) sur UNE qualité, puis 1 semaine de déload avant de rebasculer sur l'autre qualité. semaine_du_cycle = floor((jours_ecoules_depuis_debut_fenetre - offset_readaptation) / 7) % 4 + 1, offset_readaptation = 7 j par defaut (Arbre E : la 1re semaine de retour est une READAPTATION hors vague, la vague demarre au jour 8). v4.1: la formule 'cycle_index pair -> force, impair -> puissance' est ABROGEE et retiree -- elle contredisait la regle ci-dessous. Le cycle automatique reste TOUJOURS en bloc Force (pas d'alternance auto vers Puissance) -- Puissance est disponible uniquement via le focus manuel, quand la personne juge que cluster/PAP est approprie ce jour-la (pas de risque poignet/genou). L'aerobie_seuil ne recoit plus de protocole de cycle (Seuil/VO2max progressent par duree/regularite, pas par top-set/cluster, cf manuel). v4.2 (17/12/2026) — BLOC RECONSTRUCTION 21/12/2026 → 07/02/2027 (programme v6_00) : cycles.reconstruction, daté. Pendant ces dates (sans focus manuel), il remplace le cycle Force automatique : calibrage RIR 3, construction RIR 2, semaine de tests 3RM. Raison : trois mois sans séance de force (dernière le 20/09) — on ne maintient pas ce qui est perdu. v4.3 (17/12/2026) — S1 du bloc décalée (lundi 21/12 sans séance, rendez-vous de J) ; champ « jours » par semaine (séance proposée par défaut, lundi → dimanche) ; 3e vélo Z2 facultatif après FB2 (demande de J). v4.4 (17/12/2026) — S1 : FB3 passe au dimanche (après la course) pour ne pas suivre FB2 la veille (poussée, tirage et préhension répétés). v4.5 (17/12/2026) — séances du bloc renommées FB-A / FB-B / FB-C (audit de J : deux expositions par pattern) ; semaine de tests : lun 3RM Zercher + bench + tractions max, jeu 3RM trap bar. v4.6 (17/12/2026) — semaine de déplacement du bloc (S2) : séances DEP-A (lun) et DEP-B (jeu) proposées par défaut."
   },
   "protocoles": {
     "top_set_backoff_leger": {
@@ -5654,16 +5861,16 @@ input,select,textarea{box-sizing:border-box}
           "au": "2027-01-03",
           "phase": "deplacement",
           "volume_pct": 80,
-          "force": "2 FB valise + KB (gabarit D), RIR 3",
-          "course": "2 × palier en cours (dehors ou tapis)",
+          "force": "DEP-A · DEP-B (programme déplacement, D0/D1) — ou FB-A / FB-B si salle complète",
+          "course": "mar + sam, palier en cours (dehors sur le plat ou tapis)",
           "velo": "— (marche rapide 30-45 min si possible)",
           "jours": [
-            "fb_a",
+            "dep_a",
             "z2",
+            null,
+            "dep_b",
+            null,
             "z2",
-            "fb_b",
-            "z2_long",
-            "fb_c",
             null
           ]
         },
@@ -6689,9 +6896,9 @@ function moteurEquipment(){
 // et c'est exactement pour cette raison que la copie du projet (moteur v4.1) et celle du
 // téléphone (v4.1 + écran Accueil + radar groupé) ont divergé sans que personne s'en aperçoive.
 // Toute évolution incrémente ces trois constantes.
-const APP_VERSION = 'moteur v4.40';
+const APP_VERSION = 'moteur v4.41';
 const APP_VERSION_DATE = '17/12/2026';
-const APP_VERSION_NOTE = "v4.40 (17/12) — FB-B : presse à jambes 1 jambe à la place du Bulgarian (G d'abord) ; Bulgarian léger déplacé en FB-C (contrôle du genou). — v4.39 (17/12) — FB-A : banc à lombaires (back extension) facultatif, 2×12-15.";
+const APP_VERSION_NOTE = "v4.41 (17/12) — PROGRAMME DÉPLACEMENT : séances DEP-A et DEP-B (TRX, poignées, roue, élastiques ; KB en option), visibles en mode déplacement, proposées par défaut la semaine du 28/12. — v4.40 (17/12) — FB-B : presse à jambes 1 jambe à la place du Bulgarian (G d'abord) ; Bulgarian léger déplacé en FB-C (contrôle du genou).";
 
 
 // ── Jalons : tests, déloads, changements de fenêtre, étapes du retour course ──────────────
@@ -9850,8 +10057,8 @@ function renderSeance(){
   const _ci = moteurCycleInfo();
   // v4.35 — pendant le bloc Reconstruction, seules ses séances sont au premier plan.
   const M_HORS_SEMAINE_CARDIO = ((_ci && _ci.type==='reconstruction') || moteurReconProche())
-    ? MTPL.session_types.map(x=>x.id).filter(id=>!['fb_a','fb_b','fb_c','z2','z2_long','seuil'].includes(id))
-    : ['wc_glyco','wc_seuil','puissance_1','puissance_2','fb_a','fb_b','fb_c'];
+    ? MTPL.session_types.map(x=>x.id).filter(id=>!['fb_a','fb_b','fb_c','z2','z2_long','seuil'].concat(MS.mode==='maison'?[]:['dep_a','dep_b']).includes(id))
+    : ['wc_glyco','wc_seuil','puissance_1','puissance_2','fb_a','fb_b','fb_c'].concat(MS.mode==='maison'?['dep_a','dep_b']:[]);
   const showHors = !!S.moteurShowAll || (_ci && _ci.type==='puissance');
   let nbCaches = 0;
   MTPL.session_types.forEach(session=>{
@@ -10244,7 +10451,7 @@ function renderSessionCards(el, session){
     // (templates v1.3), corrigées là où elles contredisaient le programme.
     // v4.38 — en calibrage/construction, la phase ne pilote que les créneaux marqués recon_principal ;
     // les autres gardent leur format de créneau (volume 3×8 du RDL de FB-C, par ex.).
-    const protoPrime = proto && proto.prime && (!['calibrage','construction'].includes(proto.phase) || slot.recon_principal);
+    const protoPrime = proto && proto.prime && !slot.format_libre && (!['calibrage','construction'].includes(proto.phase) || slot.recon_principal);
     let format = protoPrime ? proto.format : (slot.format_fixe ? slot.format_fixe : (proto ? proto.format : moteurDefaultFormat(ex)));
     const rpeCible = protoPrime ? proto.rpe : (slot.rpe_fixe ? slot.rpe_fixe : (proto ? proto.rpe : (moteurDefaultRpe(ex) || null)));
 
