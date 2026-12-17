@@ -5261,8 +5261,8 @@ input,select,textarea{box-sizing:border-box}
 <script id="moteur-periodisation-data" type="application/json">{
   "meta": {
     "nom": "Be Ready — Périodisation bloc qualité",
-    "version": "4.2",
-    "description": "Cycle appliqué automatiquement (le bloc qualité est TOUJOURS actif depuis l'abrogation du gate des 28 jours — Arbre D : c'est le matériel qui décide, pas la durée ; résidu de texte corrigé le 31/08, v4.3), sauf si un focus manuel est choisi (force / puissance / préparation tests / semaine tests), qui prime toujours sur le calcul automatique. Pas de semaine d'adaptation : la puissance suit toujours une semaine de déload de force donc n'a pas besoin de réadaptation, et la force est travaillée toute l'année donc n'en a pas besoin non plus. Chaque bloc de 4 semaines = 3 semaines progressives (léger -> modéré -> pic) sur UNE qualité, puis 1 semaine de déload avant de rebasculer sur l'autre qualité. semaine_du_cycle = floor((jours_ecoules_depuis_debut_fenetre - offset_readaptation) / 7) % 4 + 1, offset_readaptation = 7 j par defaut (Arbre E : la 1re semaine de retour est une READAPTATION hors vague, la vague demarre au jour 8). v4.1: la formule 'cycle_index pair -> force, impair -> puissance' est ABROGEE et retiree -- elle contredisait la regle ci-dessous. Le cycle automatique reste TOUJOURS en bloc Force (pas d'alternance auto vers Puissance) -- Puissance est disponible uniquement via le focus manuel, quand la personne juge que cluster/PAP est approprie ce jour-la (pas de risque poignet/genou). L'aerobie_seuil ne recoit plus de protocole de cycle (Seuil/VO2max progressent par duree/regularite, pas par top-set/cluster, cf manuel). v4.2 (17/12/2026) — BLOC RECONSTRUCTION 21/12/2026 → 07/02/2027 (programme v6_00) : cycles.reconstruction, daté. Pendant ces dates (sans focus manuel), il remplace le cycle Force automatique : calibrage RIR 3, construction RIR 2, semaine de tests 3RM. Raison : trois mois sans séance de force (dernière le 20/09) — on ne maintient pas ce qui est perdu."
+    "version": "4.3",
+    "description": "Cycle appliqué automatiquement (le bloc qualité est TOUJOURS actif depuis l'abrogation du gate des 28 jours — Arbre D : c'est le matériel qui décide, pas la durée ; résidu de texte corrigé le 31/08, v4.3), sauf si un focus manuel est choisi (force / puissance / préparation tests / semaine tests), qui prime toujours sur le calcul automatique. Pas de semaine d'adaptation : la puissance suit toujours une semaine de déload de force donc n'a pas besoin de réadaptation, et la force est travaillée toute l'année donc n'en a pas besoin non plus. Chaque bloc de 4 semaines = 3 semaines progressives (léger -> modéré -> pic) sur UNE qualité, puis 1 semaine de déload avant de rebasculer sur l'autre qualité. semaine_du_cycle = floor((jours_ecoules_depuis_debut_fenetre - offset_readaptation) / 7) % 4 + 1, offset_readaptation = 7 j par defaut (Arbre E : la 1re semaine de retour est une READAPTATION hors vague, la vague demarre au jour 8). v4.1: la formule 'cycle_index pair -> force, impair -> puissance' est ABROGEE et retiree -- elle contredisait la regle ci-dessous. Le cycle automatique reste TOUJOURS en bloc Force (pas d'alternance auto vers Puissance) -- Puissance est disponible uniquement via le focus manuel, quand la personne juge que cluster/PAP est approprie ce jour-la (pas de risque poignet/genou). L'aerobie_seuil ne recoit plus de protocole de cycle (Seuil/VO2max progressent par duree/regularite, pas par top-set/cluster, cf manuel). v4.2 (17/12/2026) — BLOC RECONSTRUCTION 21/12/2026 → 07/02/2027 (programme v6_00) : cycles.reconstruction, daté. Pendant ces dates (sans focus manuel), il remplace le cycle Force automatique : calibrage RIR 3, construction RIR 2, semaine de tests 3RM. Raison : trois mois sans séance de force (dernière le 20/09) — on ne maintient pas ce qui est perdu. v4.3 (17/12/2026) — S1 du bloc décalée (lundi 21/12 sans séance, rendez-vous de J) ; champ « jours » par semaine (séance proposée par défaut, lundi → dimanche) ; 3e vélo Z2 facultatif après FB2 (demande de J)."
   },
   "protocoles": {
     "top_set_backoff_leger": {
@@ -5427,9 +5427,18 @@ input,select,textarea{box-sizing:border-box}
           "au": "2026-12-27",
           "phase": "calibrage",
           "volume_pct": 100,
-          "force": "FB1 lun · FB2 jeu · FB3 sam — calibrage RIR 3",
-          "course": "mer + sam, palier en cours",
-          "velo": "mar Z2 45 min · ven Z2 60 min"
+          "force": "mer FB1 · ven FB2 · sam FB3 — calibrage RIR 3 (lundi : pas de séance)",
+          "course": "mar + dim, palier en cours",
+          "velo": "jeu Z2 45 min · sam Z2 30-40 min après FB3",
+          "jours": [
+            null,
+            "z2",
+            "fb_1",
+            "z2",
+            "fb_2",
+            "fb_3",
+            "z2"
+          ]
         },
         {
           "semaine": 2,
@@ -5439,7 +5448,16 @@ input,select,textarea{box-sizing:border-box}
           "volume_pct": 80,
           "force": "2 FB valise + KB (gabarit D), RIR 3",
           "course": "2 × palier en cours (dehors ou tapis)",
-          "velo": "— (marche rapide 30-45 min si possible)"
+          "velo": "— (marche rapide 30-45 min si possible)",
+          "jours": [
+            "fb_1",
+            "z2",
+            "z2",
+            "fb_2",
+            "z2_long",
+            "fb_3",
+            null
+          ]
         },
         {
           "semaine": 3,
@@ -5449,7 +5467,16 @@ input,select,textarea{box-sizing:border-box}
           "volume_pct": 100,
           "force": "FB1 · FB2 · FB3 — RIR 2, la charge monte quand c'est propre",
           "course": "mer + sam, palier en cours",
-          "velo": "mar Z2 45 min · ven Seuil 4-12-4 (jour vert)"
+          "velo": "mar Z2 45 min · jeu Z2 30-40 min après FB2 (facultatif) · ven Seuil 4-12-4 (jour vert)",
+          "jours": [
+            "fb_1",
+            "z2",
+            "z2",
+            "fb_2",
+            "seuil",
+            "fb_3",
+            null
+          ]
         },
         {
           "semaine": 4,
@@ -5459,7 +5486,16 @@ input,select,textarea{box-sizing:border-box}
           "volume_pct": 100,
           "force": "idem S3",
           "course": "idem",
-          "velo": "idem S3"
+          "velo": "mar Z2 45 min · jeu Z2 30-40 min après FB2 (facultatif) · ven Seuil 4-12-4 (jour vert)",
+          "jours": [
+            "fb_1",
+            "z2",
+            "z2",
+            "fb_2",
+            "seuil",
+            "fb_3",
+            null
+          ]
         },
         {
           "semaine": 5,
@@ -5469,7 +5505,16 @@ input,select,textarea{box-sizing:border-box}
           "volume_pct": 100,
           "force": "idem S3",
           "course": "idem",
-          "velo": "idem S3"
+          "velo": "mar Z2 45 min · jeu Z2 30-40 min après FB2 (facultatif) · ven Seuil 4-12-4 (jour vert)",
+          "jours": [
+            "fb_1",
+            "z2",
+            "z2",
+            "fb_2",
+            "seuil",
+            "fb_3",
+            null
+          ]
         },
         {
           "semaine": 6,
@@ -5479,7 +5524,16 @@ input,select,textarea{box-sizing:border-box}
           "volume_pct": 100,
           "force": "idem S3",
           "course": "idem",
-          "velo": "mar Z2 · ven Seuil"
+          "velo": "mar Z2 45 min · jeu Z2 30-40 min après FB2 (facultatif) · ven Seuil 4-12-4 (jour vert)",
+          "jours": [
+            "fb_1",
+            "z2",
+            "z2",
+            "fb_2",
+            "seuil",
+            "fb_3",
+            null
+          ]
         },
         {
           "semaine": 7,
@@ -5489,9 +5543,19 @@ input,select,textarea{box-sizing:border-box}
           "volume_pct": 60,
           "force": "lun 3RM Zercher + tractions max · jeu 3RM trap bar + bench · sam FB3 léger",
           "course": "mer palier · sam 45 min si atteint",
-          "velo": "mar test FTP 20 min · ven Z2"
+          "velo": "mar test FTP 20 min · ven Z2",
+          "jours": [
+            "fb_1",
+            "z2",
+            "z2",
+            "fb_2",
+            "z2_long",
+            "fb_3",
+            null
+          ]
         }
-      ]
+      ],
+      "jours_legende": "Index 0 = lundi. null = pas de séance proposée (repos, rendez-vous). Course et vélo Z2 partagent la séance « Z2 »."
     }
   },
   "focus_manuel": {
@@ -6417,9 +6481,9 @@ function moteurEquipment(){
 // et c'est exactement pour cette raison que la copie du projet (moteur v4.1) et celle du
 // téléphone (v4.1 + écran Accueil + radar groupé) ont divergé sans que personne s'en aperçoive.
 // Toute évolution incrémente ces trois constantes.
-const APP_VERSION = 'moteur v4.35';
+const APP_VERSION = 'moteur v4.36';
 const APP_VERSION_DATE = '17/12/2026';
-const APP_VERSION_NOTE = "v4.35 (17/12) — BLOC RECONSTRUCTION 21/12 → 07/02 (programme v6_00) : nouvelle séance FB3 (haut, portages, rotation, nuque) ; FB2 hinge = trap bar par défaut ; formats des mouvements principaux pilotés par la phase (calibrage RIR 3 / construction RIR 2 / tests 3RM) ; sélecteur réduit aux séances du bloc ; paliers course R7-R9 (35-45 min) ; carte d'accueil du bloc. — v4.34 (17/12) — ACCUEIL : la carte de reprise disparaissait après le 06/12 et emportait les paliers course R1-R6 ; elle reste affichée (couleur du jour + palier conseillé + courbe de gêne).";
+const APP_VERSION_NOTE = "v4.36 (17/12) — BILAN › SOIR : « Corriger la course d'un jour passé » (palier + gêne, 21 derniers jours). Bloc Reconstruction : ses séances (FB3 comprise) apparaissent dès les 7 jours qui précèdent ; semaine 1 décalée (lundi sans séance) ; séance proposée selon le jour lue dans la périodisation ; 3e vélo Z2 facultatif après FB2. — v4.35 (17/12) — BLOC RECONSTRUCTION 21/12 → 07/02 (programme v6_00) : nouvelle séance FB3 (haut, portages, rotation, nuque) ; FB2 hinge = trap bar par défaut ; formats des mouvements principaux pilotés par la phase (calibrage RIR 3 / construction RIR 2 / tests 3RM) ; sélecteur réduit aux séances du bloc ; paliers course R7-R9 (35-45 min) ; carte d'accueil du bloc.";
 
 
 // ── Jalons : tests, déloads, changements de fenêtre, étapes du retour course ──────────────
@@ -6567,6 +6631,11 @@ function moteurRecon(dateStr){
   if(d < r.du || d > r.au) return null;
   const w = r.semaines.find(x=>d>=x.du && d<=x.au);
   return w ? Object.assign({bloc:r}, w) : null;
+}
+// v4.36 — annonce : les 7 jours qui précèdent le bloc, le sélecteur montre déjà ses séances (FB3 comprise).
+function moteurReconProche(){
+  const r = (MPER.cycles||{}).reconstruction; if(!r) return null;
+  return (todayStr < r.du && todayStr >= dateAddDays(r.du,-7)) ? r : null;
 }
 const M_RECON_PHASE_LBL = {calibrage:'Calibrage (RIR 3)', construction:'Construction (RIR 2)', deplacement:'Déplacement — gabarit D', test:'Semaine de tests 3RM'};
 function moteurCycleInfo(){
@@ -9152,6 +9221,9 @@ function renderRepriseCard(){
       '🩹 '+(r.niveau>=2?'Restriction STRICTE':'Restriction modérée')+' — '+(M_CONTRA_LABEL[r.contra]||r.contra).split(' — ')[0]+(r.au?' (jusqu\'au '+r.au.split('-').reverse().slice(0,2).join('/')+')':'')+' · '+(r.note||'')));
   });
   if(apres){
+    const rp = moteurReconProche();
+    if(rp) card.appendChild($('div',{style:{fontSize:'12px',fontWeight:'700',color:'#3a86ff',margin:'4px 0'}},
+      'Bloc Reconstruction à partir du '+rp.du.split('-').reverse().join('/')+' : FB1 · FB2 · FB3, 2 courses, 2-3 vélos. Semaine 1 : '+rp.semaines[0].force+'.'));
     const rc = moteurRecon();
     if(rc){
       const row = (k,v)=>$('div',{style:{display:'flex',gap:'8px',fontSize:'12px',padding:'3px 0'}},
@@ -9521,8 +9593,8 @@ function moteurCurrentSession(){
   if(typeof moteurRecon==='function' && moteurRecon() && MS.currentSessionDay !== todayStr){
     const rc = moteurRecon();
     const dow = (new Date(todayStr+'T12:00:00').getDay()+6)%7;
-    const ven = (rc.phase==='construction') ? 'seuil' : 'z2_long';
-    S.moteurSessionId = ['fb_1','z2','z2','fb_2',ven,'fb_3','fb_1'][dow];
+    const j = (rc.jours||[])[dow];
+    if(j) S.moteurSessionId = j;
   }
   let current = MTPL.session_types.find(s=>s.id===S.moteurSessionId);
   const currentStillOk = current && !moteurSessionLockedByPhase(current) && moteurResolveSession(current).status!=='blocked';
@@ -9569,7 +9641,7 @@ function renderSeance(){
   // est Puissance, quand la séance est déjà sélectionnée, ou via « Autres séances ».
   const _ci = moteurCycleInfo();
   // v4.35 — pendant le bloc Reconstruction, seules ses séances sont au premier plan.
-  const M_HORS_SEMAINE_CARDIO = (_ci && _ci.type==='reconstruction')
+  const M_HORS_SEMAINE_CARDIO = ((_ci && _ci.type==='reconstruction') || moteurReconProche())
     ? MTPL.session_types.map(x=>x.id).filter(id=>!['fb_1','fb_2','fb_3','z2','z2_long','seuil'].includes(id))
     : ['wc_glyco','wc_seuil','puissance_1','puissance_2','fb_3'];
   const showHors = !!S.moteurShowAll || (_ci && _ci.type==='puissance');
@@ -11034,6 +11106,28 @@ function renderBilan(){
         borderColor: v>3?'#e63946':undefined}, onclick:()=>{ cr.gene_max = (cr.gene_max===v?null:v); saveCr(); render(); }}, String(v)))));
     crCard.appendChild($('div',{style:{fontSize:'10.5px',color:'#64748b',marginTop:'6px'}},
       '0-3 stable : on continue · > 3, qui monte ou qui change la foulée : marcher et redescendre d\'un palier · 2 séances à 0-1 = palier suivant.'));
+    // v4.36 (17/12, demande de J) — corriger la course d'un jour passé (palier + gêne), seul moyen de rattraper
+    // un soir mal saisi : le palier conseillé se calcule sur ces entrées.
+    const corr = $('details',{style:{marginTop:'10px'}});
+    if(S.corrOpen) corr.setAttribute('open','open');
+    corr.appendChild($('summary',{style:{fontSize:'11.5px',fontWeight:'700',color:'#3a86ff',cursor:'pointer'},onclick:()=>{ S.corrOpen=!S.corrOpen; }},'✏️ Corriger la course d\'un jour passé'));
+    const jours=[]; for(let k=1;k<=21;k++) jours.push(dateAddDays(todayStr,-k));
+    if(!S.corrDate || !jours.includes(S.corrDate)) S.corrDate = jours[0];
+    const dsel = $('select',{class:'input-field',style:{marginTop:'6px'},onchange:(e)=>{ S.corrDate=e.target.value; render(); }});
+    jours.forEach(d=>{ const lc=((load('log:'+d)||{}).soir||{}).course||{};
+      const o=$('option',{value:d}, d.split('-').reverse().join('/')+(lc.palier?' — '+lc.palier+(lc.gene_max!=null?' · gêne '+lc.gene_max:''):''));
+      if(d===S.corrDate) o.setAttribute('selected','selected'); dsel.appendChild(o); });
+    corr.appendChild(dsel);
+    const lgC = load('log:'+S.corrDate) || {}; const sC = lgC.soir || {}; const cC = sC.course || {};
+    const saveC = ()=>{ sC.course = cC; lgC.soir = sC; save('log:'+S.corrDate, lgC); render(); };
+    corr.appendChild($('div',{class:'scale-row',style:{flexWrap:'wrap',marginTop:'6px'}},
+      ...PALIERS_COURSE.map(p=>$('button',{class:'scale-btn'+(cC.palier===p.id?' sel':''),style:{minWidth:'44px'},
+        onclick:()=>{ cC.palier = (cC.palier===p.id?null:p.id); saveC(); }}, p.id))));
+    corr.appendChild($('div',{class:'lbl',style:{marginTop:'6px'}},'Gêne maximale ce jour-là (0-10)'));
+    corr.appendChild($('div',{class:'scale-row',style:{flexWrap:'wrap'}},
+      ...[0,1,2,3,4,5,6,7,8,9,10].map(v=>$('button',{class:'scale-btn'+(cC.gene_max===v?' sel':''),style:{flex:'1 1 0',minWidth:'0',padding:'8px 0'},
+        onclick:()=>{ cC.gene_max = (cC.gene_max===v?null:v); saveC(); }}, String(v)))));
+    crCard.appendChild(corr);
     el.appendChild(crCard);
 
     const fmCard = $('div',{class:'card'});
