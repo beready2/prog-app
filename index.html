@@ -6229,9 +6229,9 @@ function moteurEquipment(){
 // et c'est exactement pour cette raison que la copie du projet (moteur v4.1) et celle du
 // téléphone (v4.1 + écran Accueil + radar groupé) ont divergé sans que personne s'en aperçoive.
 // Toute évolution incrémente ces trois constantes.
-const APP_VERSION = 'moteur v4.33';
+const APP_VERSION = 'moteur v4.34';
 const APP_VERSION_DATE = '17/12/2026';
-const APP_VERSION_NOTE = "v4.33 (17/12) — GTG : Militaire et Dead Hang retirés (anciennes entrées du journal toujours lisibles). SEMAINE : séance T1/T2 supprimée (T1 retiré ; T2 reste un finisher facultatif de la VO2max) ; WC glyco, WC seuil, P1 et P2 masqués du sélecteur tant que le focus n'est pas Puissance, accessibles par « Autres séances ». — v4.32 (24/11) — WALL SIT GTG : durée réglable par série (5 à 90 s), total dans l'historique ; la cible « 35 s propre » est abandonnée. SOIR : champs « heure de coucher » et « pas » retirés (Garmin les donne à Claude ; aucune règle de l'app ne les lisait ; données déjà saisies conservées).";
+const APP_VERSION_NOTE = "v4.34 (17/12) — ACCUEIL : la carte de reprise disparaissait après le 06/12 et emportait les paliers course R1-R6 ; elle reste affichée (couleur du jour + palier conseillé + courbe de gêne). — v4.33 (17/12) — GTG : Militaire et Dead Hang retirés (anciennes entrées du journal toujours lisibles). SEMAINE : séance T1/T2 supprimée (T1 retiré ; T2 reste un finisher facultatif de la VO2max) ; WC glyco, WC seuil, P1 et P2 masqués du sélecteur tant que le focus n'est pas Puissance, accessibles par « Autres séances ».";
 
 
 // ── Jalons : tests, déloads, changements de fenêtre, étapes du retour course ──────────────
@@ -8885,9 +8885,12 @@ function palierCourseConseille(){
   return {id:last.palier, motif:'Rester au palier : il faut deux séances consécutives à 0-1/10 pour monter.'};
 }
 function renderRepriseCard(){
-  if(todayStr < '2026-11-03' || todayStr > REPRISE.au) return null;
+  if(todayStr < '2026-11-03') return null;
+  const apres = todayStr > REPRISE.au;
   const card = $('div',{class:'card',style:{borderColor:'#3a86ff',borderWidth:'1.5px'}});
-  card.appendChild($('div',{class:'card-title'},'🧭 REPRISE 09/11 → 06/12'));
+  // v4.34 (17/12) — la carte disparaissait après le 06/12 et emportait avec elle les paliers course R1-R6
+  // (signalé par J). Après la reprise, elle reste affichée : couleur du jour + palier course.
+  card.appendChild($('div',{class:'card-title'}, apres ? '🧭 COULEUR DU JOUR · COURSE' : '🧭 REPRISE 09/11 → 06/12'));
   // couleur du jour
   const cj = couleurDuJour();
   if(cj.c){
@@ -8903,6 +8906,16 @@ function renderRepriseCard(){
     card.appendChild($('div',{style:{fontSize:'11.5px',color:'#ffb3b8',background:'#e6394615',borderRadius:'6px',padding:'6px 8px',marginBottom:'6px',lineHeight:'1.4'}},
       '🩹 '+(r.niveau>=2?'Restriction STRICTE':'Restriction modérée')+' — '+(M_CONTRA_LABEL[r.contra]||r.contra).split(' — ')[0]+(r.au?' (jusqu\'au '+r.au.split('-').reverse().slice(0,2).join('/')+')':'')+' · '+(r.note||'')));
   });
+  if(apres){
+    const pc = palierCourseConseille();
+    const pf = (PALIERS_COURSE.find(p=>p.id===pc.id)||{}).fmt||'';
+    card.appendChild($('div',{style:{fontSize:'12px',padding:'3px 0'}},'🏃 Palier conseillé '+pc.id+' : '+pf));
+    card.appendChild($('div',{style:{fontSize:'10.5px',color:'#64748b'}}, pc.motif));
+    card.appendChild(renderPaliersDetail(pc.id, false));
+    const cbs = courbesReprise();
+    if(cbs.gene.length) card.appendChild(miniCourbe(cbs.gene, 'Minute d\'apparition de la gêne (doit reculer)', ' min'));
+    return card;
+  }
   // semaine
   const sem = REPRISE.semaines.find(w=>todayStr>=w.du && todayStr<=w.au);
   if(sem){
