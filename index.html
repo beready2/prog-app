@@ -4081,7 +4081,7 @@ input,select,textarea{box-sizing:border-box}
 {
   "meta": {
     "nom": "Be Ready — Templates de séance",
-    "version": "2.0",
+    "version": "2.1",
     "description": "Couche intermédiaire entre le catalogue d'exercices (exercices individuels) et le moteur de l'app (choix du jour). Chaque type de séance définit ses créneaux (slots) : quelle(s) qualité(s) et catégorie(s) du catalogue chaque slot doit couvrir. L'app résout ensuite chaque slot en un exercice concret selon la fenêtre active (matériel dispo) et les contre-indications du jour, en suivant la chaîne de substituts du catalogue.",
     "regle_bascule": "v4.1 (30/08/2026) — LE GATE DES 28 JOURS EST ABROGÉ. Arbre D : le type de semaine se détermine par le MATÉRIEL disponible, pas par la durée du séjour ; Arbre E : la durée ne décide plus que de la FORME de progression (vague 3+1 si ≥4 semaines connues à l'avance, sinon semaine-type répétée sans vague). Aucune séance n'est verrouillée par la durée de fenêtre : le seul filtre réel est le matériel (windows_ok du catalogue, croisé avec le matériel coché dans l'app) et les contre-indications du jour. Le code applique déjà cette règle (moteurBlocQualiteActive() renvoie true en permanence) ; c'est ce texte qui décrivait encore l'ancienne règle. Le champ 'semaine_classique' de chaque session_type est DÉPRÉCIÉ et neutralisé (toutes les valeurs passées à true) : il est conservé pour compatibilité, il ne doit plus servir à décider quoi que ce soit.",
     "changelog_v1_2": "v1.2 (31/08/2026, chantier 46) — trois corrections, toutes issues de décisions déjà validées par J mais jamais descendues jusqu'à la couche qui pilote la séance réelle. ① CRÉNEAU HINGE LOURD DE FB2 : l'exercice de référence était la trap bar et la note disait « SDT LOURD … Trap bar / DL / RDL au sélecteur ». Le mouvement de référence est le RDL hanches hautes barre du sol (Hinge Lift MTI) ; la trap bar reste au sélecteur à la maison ; le soulevé de terre conventionnel est sorti du sélecteur. ② T2 EN FINISHER DE LA VO2max : l'arbitrage 18 a été validé par J le 30/08 et intégré au programme en v4_68 — l'app ne le portait nulle part, la séance J1 était donc incomplète. Slot ajouté (optionnel, ~4 min). ③ Le statut de la séance T1/T2 disait « remplacé par Portage 2 », ce qui n'est plus vrai que pour T1. Corrigé.",
@@ -4093,7 +4093,8 @@ input,select,textarea{box-sizing:border-box}
     "changelog_v1_7": "v1.7 (02/09/2026) — ROW A 4 SERIES (J). La contrainte « une seule sollicitation row par semaine » borne la frequence, pas le volume : 3x8-12 -> 4x8-12. Derniere marge disponible sur le ratio poussee/tirage.",
     "changelog_v1_8": "v1.8 (17/12/2026, v4.33) — séance T1/T2 supprimée : T1 retiré (décision du 22/11, le stage visé ne se fera pas ; doublon du seuil vélo). T2 reste un finisher FACULTATIF de la VO2max (slot t2_finisher, obligatoire:false) — il saute en premier si la semaine se comprime.",
     "changelog_v1_9": "v1.9 (17/12/2026, v4.35) — BLOC RECONSTRUCTION (programme v6_00) : ajout de FB3 (haut du corps, portages, puissance rotationnelle, nuque) ; FB2 : hinge lourd par défaut = trap bar (prise neutre, poignet), le RDL reste au sélecteur. Pendant le bloc, les formats des mouvements principaux viennent de la phase (calibrage / construction / test), pas du créneau.",
-    "changelog_v2_0": "v2.0 (17/12/2026, v4.38) — BLOC RECONSTRUCTION, audit de J : FB1/FB2 étaient des compromis d'entretien (militaire OU row, pas les deux ; une seule exposition par pattern sur plusieurs mouvements). Trois séances dédiées au bloc : FB-A (squat · poussée horizontale · tirage vertical lesté), FB-B (hinge · poussée verticale · tirage vertical en volume · unilatéral), FB-C (hinge en volume · poussée inclinée · poussée verticale · tirage horizontal · portages · cou). Chaque pattern reçoit DEUX expositions par semaine. FB3 (créée le matin même) est supprimée. FB1 et FB2 restent intactes pour les semaines à 2 full-body, hors bloc."
+    "changelog_v2_0": "v2.0 (17/12/2026, v4.38) — BLOC RECONSTRUCTION, audit de J : FB1/FB2 étaient des compromis d'entretien (militaire OU row, pas les deux ; une seule exposition par pattern sur plusieurs mouvements). Trois séances dédiées au bloc : FB-A (squat · poussée horizontale · tirage vertical lesté), FB-B (hinge · poussée verticale · tirage vertical en volume · unilatéral), FB-C (hinge en volume · poussée inclinée · poussée verticale · tirage horizontal · portages · cou). Chaque pattern reçoit DEUX expositions par semaine. FB3 (créée le matin même) est supprimée. FB1 et FB2 restent intactes pour les semaines à 2 full-body, hors bloc.",
+    "changelog_v2_1": "v2.1 (17/12/2026, v4.39) — FB-A : banc à lombaires (back extension) facultatif, 2×12-15 lent — endurance des érecteurs pour le travail de ferme, 3e contact léger du hinge sans charge de préhension. La presse reste au sélecteur du squat (pas de créneau : le genou est le facteur limitant pendant la reprise de course)."
   },
   "session_types": [
     {
@@ -4865,6 +4866,15 @@ input,select,textarea{box-sizing:border-box}
           "obligatoire": true,
           "format_fixe": "3×8-10/côté",
           "rpe_fixe": "RIR 2-3",
+          "repos": "60 s"
+        },
+        {
+          "role": "lombaires_endurance",
+          "category": "bas_force",
+          "exercice_pref": "back_extension",
+          "obligatoire": false,
+          "format_fixe": "2×12-15, 2 s en haut",
+          "rpe_fixe": "RIR 3, contrôle",
           "repos": "60 s"
         },
         {
@@ -6669,9 +6679,9 @@ function moteurEquipment(){
 // et c'est exactement pour cette raison que la copie du projet (moteur v4.1) et celle du
 // téléphone (v4.1 + écran Accueil + radar groupé) ont divergé sans que personne s'en aperçoive.
 // Toute évolution incrémente ces trois constantes.
-const APP_VERSION = 'moteur v4.38';
+const APP_VERSION = 'moteur v4.39';
 const APP_VERSION_DATE = '17/12/2026';
-const APP_VERSION_NOTE = "v4.38 (17/12) — BLOC RECONSTRUCTION : trois séances dédiées FB-A / FB-B / FB-C (deux expositions par pattern : squat, hinge, poussées horizontale et verticale, tirages vertical et horizontal), supersets pour tenir ≈ 60-65 min ; FB3 supprimée ; FB1/FB2 inchangées hors bloc. — v4.37 (17/12) — Bloc Reconstruction, semaine 1 : FB3 déplacée au dimanche après la course (elle suivait FB2 la veille).";
+const APP_VERSION_NOTE = "v4.39 (17/12) — FB-A : banc à lombaires (back extension) facultatif, 2×12-15. — v4.38 (17/12) — BLOC RECONSTRUCTION : trois séances dédiées FB-A / FB-B / FB-C (deux expositions par pattern : squat, hinge, poussées horizontale et verticale, tirages vertical et horizontal), supersets pour tenir ≈ 60-65 min ; FB3 supprimée ; FB1/FB2 inchangées hors bloc.";
 
 
 // ── Jalons : tests, déloads, changements de fenêtre, étapes du retour course ──────────────
