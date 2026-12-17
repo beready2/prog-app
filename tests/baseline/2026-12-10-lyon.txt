@@ -73,12 +73,7 @@ AGT
 Seuil
 J6
 FB2
-T1/T2 (suspendu)
-···
-WC glyco
-WC seuil
-P1
-P2
++ Autres séances (4 · WC, P1, P2)
 ?
 🏋️ Z2
 ⚙️ Configurer la Z2
@@ -126,12 +121,7 @@ AGT
 Seuil
 J6
 FB2
-T1/T2 (suspendu)
-···
-WC glyco
-WC seuil
-P1
-P2
++ Autres séances (4 · WC, P1, P2)
 ?
 🏋️ Z2
 ⚙️ Configurer la Z2
@@ -204,12 +194,7 @@ AGT
 Seuil
 J6
 FB2
-T1/T2 (suspendu)
-···
-WC glyco
-WC seuil
-P1
-P2
++ Autres séances (4 · WC, P1, P2)
 ?
 🏋️ Z2 long
 ⚙️ Configurer la Z2

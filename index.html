@@ -4081,7 +4081,7 @@ input,select,textarea{box-sizing:border-box}
 {
   "meta": {
     "nom": "Be Ready — Templates de séance",
-    "version": "1.7",
+    "version": "1.8",
     "description": "Couche intermédiaire entre le catalogue d'exercices (exercices individuels) et le moteur de l'app (choix du jour). Chaque type de séance définit ses créneaux (slots) : quelle(s) qualité(s) et catégorie(s) du catalogue chaque slot doit couvrir. L'app résout ensuite chaque slot en un exercice concret selon la fenêtre active (matériel dispo) et les contre-indications du jour, en suivant la chaîne de substituts du catalogue.",
     "regle_bascule": "v4.1 (30/08/2026) — LE GATE DES 28 JOURS EST ABROGÉ. Arbre D : le type de semaine se détermine par le MATÉRIEL disponible, pas par la durée du séjour ; Arbre E : la durée ne décide plus que de la FORME de progression (vague 3+1 si ≥4 semaines connues à l'avance, sinon semaine-type répétée sans vague). Aucune séance n'est verrouillée par la durée de fenêtre : le seul filtre réel est le matériel (windows_ok du catalogue, croisé avec le matériel coché dans l'app) et les contre-indications du jour. Le code applique déjà cette règle (moteurBlocQualiteActive() renvoie true en permanence) ; c'est ce texte qui décrivait encore l'ancienne règle. Le champ 'semaine_classique' de chaque session_type est DÉPRÉCIÉ et neutralisé (toutes les valeurs passées à true) : il est conservé pour compatibilité, il ne doit plus servir à décider quoi que ce soit.",
     "changelog_v1_2": "v1.2 (31/08/2026, chantier 46) — trois corrections, toutes issues de décisions déjà validées par J mais jamais descendues jusqu'à la couche qui pilote la séance réelle. ① CRÉNEAU HINGE LOURD DE FB2 : l'exercice de référence était la trap bar et la note disait « SDT LOURD … Trap bar / DL / RDL au sélecteur ». Le mouvement de référence est le RDL hanches hautes barre du sol (Hinge Lift MTI) ; la trap bar reste au sélecteur à la maison ; le soulevé de terre conventionnel est sorti du sélecteur. ② T2 EN FINISHER DE LA VO2max : l'arbitrage 18 a été validé par J le 30/08 et intégré au programme en v4_68 — l'app ne le portait nulle part, la séance J1 était donc incomplète. Slot ajouté (optionnel, ~4 min). ③ Le statut de la séance T1/T2 disait « remplacé par Portage 2 », ce qui n'est plus vrai que pour T1. Corrigé.",
@@ -4090,7 +4090,8 @@ input,select,textarea{box-sizing:border-box}
     "changelog_v1_4": "v1.4 (31/08/2026, chantier 55) — LE SEUL TIRAGE HORIZONTAL DE LA SEMAINE ETAIT UN CRENEAU OPTIONNEL. Le comptage du 31/08 donne 4 poussees horizontales + 3 verticales contre 1 tirage horizontal charge (row bucheron, FB1). Ce creneau unique etait 'obligatoire: false' — et le moteur reserve le repli generique (pattern/categorie) aux creneaux OBLIGATOIRES : un creneau optionnel dont l'exercice est indisponible est purement saute. KB non coche ou contre-indication active = zero tirage horizontal dans la semaine, sans aucun message. Creneau rendu obligatoire, et le row dote de substituts (Pendlay, TRX row, poulie basse) qui existaient deja au catalogue sans etre relies a rien.",
     "changelog_v1_5": "v1.5 (31/08/2026) — DEUX DECISIONS DE J. (a) PALLOF OBLIGATOIRE EN FB1 : l'anti-rotation etait le seul des trois axes de gainage sans aucun creneau obligatoire dans la semaine. (b) UNE SEULE SOLLICITATION DE ROW PAR SEMAINE, rien a ajouter ni en GTG ni en portage ni en FB2 : la contre-proposition 'row en FB2 supersette au militaire' est ECARTEE. Le tirage horizontal repose donc entierement sur le creneau de FB1 — d'ou son statut obligatoire — et le reequilibrage poussee/tirage devra se faire en RETIRANT de la poussee, pas en ajoutant du tirage.",
     "changelog_v1_6": "v1.6 (01/09/2026) — DECISIONS DE J. (a) MILITAIRE RETIRE DE PORTAGE 2 : poste le moins justifie de la semaine (mouvement en entretien, sans standard externe, deja charge en FB2 et en GTG quotidien, place en 2e serie chargee le soir sur une epaule contrainte). La poussee verticale passe de 3 a 2. (b) UNE SEULE SEANCE DE POMPES, OBLIGATOIRE, en Portage 1 : la poussee horizontale passe de 4 a 3, et Portage 2 redevient une seance de portage unilateral pure. (c) RUSSIAN TWIST (FB2) et DRAGON FLAG deviennent OBLIGATOIRES : avec le Pallof de FB1, les trois axes de gainage ont enfin chacun un creneau obligatoire. RATIO APRES CES TROIS DECISIONS : 3 poussees horizontales + 2 verticales contre 1 tirage horizontal charge + 2 verticaux — contre 4+3 vs 1+2 avant.",
-    "changelog_v1_7": "v1.7 (02/09/2026) — ROW A 4 SERIES (J). La contrainte « une seule sollicitation row par semaine » borne la frequence, pas le volume : 3x8-12 -> 4x8-12. Derniere marge disponible sur le ratio poussee/tirage."
+    "changelog_v1_7": "v1.7 (02/09/2026) — ROW A 4 SERIES (J). La contrainte « une seule sollicitation row par semaine » borne la frequence, pas le volume : 3x8-12 -> 4x8-12. Derniere marge disponible sur le ratio poussee/tirage.",
+    "changelog_v1_8": "v1.8 (17/12/2026, v4.33) — séance T1/T2 supprimée : T1 retiré (décision du 22/11, le stage visé ne se fera pas ; doublon du seuil vélo). T2 reste un finisher FACULTATIF de la VO2max (slot t2_finisher, obligatoire:false) — il saute en premier si la semaine se comprime."
   },
   "session_types": [
     {
@@ -4806,40 +4807,6 @@ input,select,textarea{box-sizing:border-box}
       ]
     },
     {
-      "id": "t1_t2",
-      "nom": "T1/T2 (suspendu)",
-      "frequence_cible": "1×/semaine dès que la fenêtre d'annonce du test est active",
-      "semaine_classique": true,
-      "eligible_bloc_qualite": true,
-      "qualites_prioritaires": [
-        "work_capacity",
-        "aerobie_seuil"
-      ],
-      "objectif": "⚠ T1 SEUL EST SUSPENDU — T2 EST REVENU en finisher de la VO2max (J1) depuis l'arbitrage 18, validé par J le 30/08. Cette séance-ci = le T1/T2 COMPLET (dénivelé + enchaînement), qui reste suspendu.\nRaison de la suspension de T1 : c'est un effort de SEUIL, déjà couvert par le protocole Vandel (J5) → doublon de filière.\nCe que le remplaçant du 20/08 (Portage 2) ne couvrait PAS : tractions, pompes, gainage, enchaînement effort-geste. D'où le retour de T2 seul, à coût nul, sur la VO2max — c'est le plancher permanent.\nÀ RÉACTIVER EN ENTIER dès que la date du test de St Astier est connue (gabarit E, 3-4 semaines de spécification) : le seuil vélo passe alors en second rôle.\nSimulation directe de la phase 1 du test de stage : dénivelé puis enchaînement sous fatigue. Les deux slots s'enchaînent SANS repos.",
-      "slots": [
-        {
-          "role": "t1_denivele",
-          "category": "aerobie",
-          "exercice_pref": "t1_escaliers",
-          "obligatoire": true,
-          "format_fixe": "10-15 min de montées (escaliers / côte), allure soutenue",
-          "rpe_fixe": "7-8",
-          "note": "T1 — le dénivelé est le piège n°1 du test. Sac léger optionnel."
-        },
-        {
-          "role": "t2_enchaine",
-          "category": "work_capacity_opérateur",
-          "exercice_pref": "t2_enchaine",
-          "obligatoire": true,
-          "absence_acceptable": true,
-          "motif_absence": "Sans barre de traction, ce n'est plus le T1/T2 du test — un proxy (TRX row lesté strict) reste possible mais change le geste mesuré, donc à la discrétion de J le jour même, jamais automatique (chantier 65-bis / audit v4, §B). Absence assumée : ne bloque pas la répétition générale.",
-          "format_fixe": "Enchaîné SANS repos : 20 pompes + 50 s gainage + 4 tractions strictes",
-          "rpe_fixe": "—",
-          "note": "Tractions propres en étant essoufflé = le critère. Barre requise (parc en déplacement) ; à défaut TRX row lesté strict, proxy dégradé — à la discrétion de J le jour même (voir absence_acceptable). Tractions EN PRONATION (geste du test)."
-        }
-      ]
-    },
-    {
       "id": "wc_glyco",
       "nom": "WC glyco",
       "frequence_cible": "1x/semaine — filière glycolytique (« ça brûle »)",
@@ -4933,7 +4900,9 @@ input,select,textarea{box-sizing:border-box}
           "category": "haut_force",
           "exercice_pref": "chin_ups",
           "obligatoire": true,
-          "substituts": ["trx_row"],
+          "substituts": [
+            "trx_row"
+          ],
           "format_fixe": "4×3-4",
           "rpe_fixe": "RPE 8-9",
           "note": "Chin-ups LESTÉES (séries au même poids, pas cluster ni PAP). Tirage lourd de qualité. Sans barre de traction : TRX row (choix INVERSE de FB1 — assumé et écrit, chantier 68/71/audit v4 §B) — FB2 n'a aucun autre créneau de tirage horizontal en concurrence pour la sangle, contrairement à FB1 où le TRX row reste réservé à row_bucheron."
@@ -5172,7 +5141,7 @@ input,select,textarea{box-sizing:border-box}
     }
   ],
   "regles_transverses": {
-    "gtg_et_routines": "GTG (militaire/wall sit/dead hang), CARs, renfo obligatoire quotidien (clamshell/Petersen/calf raise G first) et respiration sont hors slots de séance — affichés à part dans l'app, tous les jours, indépendamment du mode et du type de séance choisi.",
+    "gtg_et_routines": "GTG (wall sit, pompes, tractions), CARs, renfo obligatoire quotidien (clamshell/Petersen/calf raise G first) et respiration sont hors slots de séance — affichés à part dans l'app, tous les jours, indépendamment du mode et du type de séance choisi.",
     "delestage_epaule": "Si flag épaule_G actif niveau 3-4 (bilan du jour), les slots haut_force taggés force_max sur push vertical/horizontal basculent automatiquement vers leur substitut ou sont retirés selon l'étage atteint (catalogue.delestage_tier) — jamais les slots prophylaxie_epaule.",
     "flag_rouge_seance_compressee": "Sommeil <6h OU HRV -10% OU douleur ≥ modérée -> volume -50% sur tous les slots non-obligatoires du template choisi, jamais d'annulation totale sauf demande explicite.",
     "priorite_qualites_phase": "La phase active (définie ailleurs, hors ce fichier) fixe 2-3 qualités prioritaires. Les session_types dont qualites_prioritaires recoupe la phase sont proposés en premier dans l'app ; les autres restent disponibles mais en second plan."
@@ -5762,10 +5731,10 @@ const SEANCE_PAR_JOUR = {1:'H1',2:'B1',3:'Z2',4:'H2',5:'B2',6:'WC glyco',0:'Z2'}
 
 // ── GTG DATA ──────────────────────────────────────────────────────────────
 
+// v4.33 (17/12) — Militaire GTG et Dead Hang retirés de la liste (demande de J). Les ids restent connus de la table
+// d'alias et de l'historique (gtgNames) : les anciennes entrées du journal restent lisibles.
 const GTG_EXERCICES = [
-  {id:'militaire_gtg',icon:'🏋️',name:'Militaire GTG',reps:'1×3 reps',charge:'20 kg',rpe:'5/10',note:'3–4 passes/jour · 90 min min entre passes · SNC frais. Bureau, couloir, partout. Jamais fatigant. ~44% 1RM. ⚠ Les JOURS OÙ LE MILITAIRE EST DÉJÀ CHARGÉ EN SÉANCE (FB2, et Portage 2 tant qu’il y figure) : GTG allégé ou sauté — wall sit + dead hang seuls. La règle se lie à la CHARGE DU JOUR, pas à un numéro de bloc. (31/08 : elle disait « BLOC 3 (S6-S8) », découpage du plan Guyane abandonné le 08/08.)',freq:'3–4×/jour · allégé les jours de militaire chargé'},
   {id:'wall_sit_gtg',icon:'🪑',name:'Wall Sit GTG · bilatéral',reps:'durée au choix par série',charge:'BW',rpe:'5/10',repsSel:{values:[5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,24,26,28,30,35,40,45,50,60,75,90],def:10,unit:'s'},note:'Form stricte (pas de triche bassin). Durée réglable par série : partir sous ton max actuel, puis +2 à 3 s quand les quatre séries sont propres (adaptation assumée, pas un standard). Cible de départ 35 s propre abandonnée le 24/11. Passage unilatéral quand 60s bilatéral confortable.',freq:'3–4×/jour'},
-  {id:'dead_hang_gtg',icon:'🤸',name:'Dead Hang',reps:'1×max (obj. 30s)',charge:'BW passif',rpe:'3/10',note:'Stimulus GTG à part entière. Décompression rachis + santé épaule G. ARRÊT si poignet G douloureux.',freq:'3–4×/jour'},
   // v4.29 (22/11) — pompes et tractions en GTG, sur demande de J. Le nombre de reps se choisit par série
   // (repsSel) ; log.gtg[id] = {passages:[…], reps:{'1':n,…}} (clé reps nouvelle, absente = défaut).
   {id:'pompes_gtg',icon:'💪',name:'Pompes sur poignées · GTG',reps:'reps au choix',charge:'BW',rpe:'4–5/10',repsSel:{min:1,max:30,def:8},note:'Pompes sur poignées (pas mains au sol). Séries LOIN de l\u2019échec (RPE ≤ 5, environ la moitié du max) ; le nombre de reps se règle par série. Arrêt dès gêne. 90 min min entre passes. Dérogation GTG décidée par J le 22/11/2026 : adaptation assumée, pas un standard.',freq:'selon énergie · pas de série à l\u2019échec'},
@@ -6260,9 +6229,9 @@ function moteurEquipment(){
 // et c'est exactement pour cette raison que la copie du projet (moteur v4.1) et celle du
 // téléphone (v4.1 + écran Accueil + radar groupé) ont divergé sans que personne s'en aperçoive.
 // Toute évolution incrémente ces trois constantes.
-const APP_VERSION = 'moteur v4.32';
-const APP_VERSION_DATE = '24/11/2026';
-const APP_VERSION_NOTE = "v4.32 (24/11) — WALL SIT GTG : durée réglable par série (5 à 90 s), total dans l'historique ; la cible « 35 s propre » est abandonnée. SOIR : champs « heure de coucher » et « pas » retirés (Garmin les donne à Claude ; aucune règle de l'app ne les lisait ; données déjà saisies conservées). — v4.31 (22/11) — SÉLECTEUR DE VARIANTE : un exercice coupé par une restriction ou une contre-indication (RDL, trap bar…) reste CHOISISSABLE ; il est alors marqué « hors restriction · choix manuel » (décision de J : c'est lui qui arbitre, l'app le rend visible). Seul le matériel manquant grise une option.";
+const APP_VERSION = 'moteur v4.33';
+const APP_VERSION_DATE = '17/12/2026';
+const APP_VERSION_NOTE = "v4.33 (17/12) — GTG : Militaire et Dead Hang retirés (anciennes entrées du journal toujours lisibles). SEMAINE : séance T1/T2 supprimée (T1 retiré ; T2 reste un finisher facultatif de la VO2max) ; WC glyco, WC seuil, P1 et P2 masqués du sélecteur tant que le focus n'est pas Puissance, accessibles par « Autres séances ». — v4.32 (24/11) — WALL SIT GTG : durée réglable par série (5 à 90 s), total dans l'historique ; la cible « 35 s propre » est abandonnée. SOIR : champs « heure de coucher » et « pas » retirés (Garmin les donne à Claude ; aucune règle de l'app ne les lisait ; données déjà saisies conservées).";
 
 
 // ── Jalons : tests, déloads, changements de fenêtre, étapes du retour course ──────────────
@@ -9241,7 +9210,6 @@ const COMPRESSED_MOTEUR = {
   wc_glyco: ['❌ Saute en premier sur un jour rouge : il cherche la fatigue, c\'est exactement ce',
              'qu\'on n\'a pas à dépenser aujourd\'hui.'],
   wc_seuil: ['❌ Saute, ou se réduit à un seul bloc si l\'énergie le permet.'],
-  t1_t2: ['❌ Saute — entretien de compétence, niveau 1 de l\'ordre de retrait.'],
   puissance_1: ['⚠ La puissance ne se fait pas fatigué : STOP dès que la vitesse baisse.',
                 'Jambes lourdes → remplacer par une Z2, ne pas faire au rabais.'],
   puissance_2: ['⚠ Même règle : vitesse ou rien.',
@@ -9252,8 +9220,7 @@ const COMPRESSED_REGLE = {
   vo2max:  'Signaux de récupération basse. ⚠ Cette séance ne s\'allège pas — entière ou pas du tout :',
   agt:     'Signaux de récupération basse. ⚠ Cette séance ne s\'allège pas — entière ou pas du tout :',
   portage: 'Signaux de récupération basse. Ordre de retrait de l\'Arbre A :',
-  wc_glyco:'Signaux de récupération basse. Ordre de retrait de l\'Arbre A :',
-  t1_t2:   'Signaux de récupération basse. Ordre de retrait de l\'Arbre A :'
+  wc_glyco:'Signaux de récupération basse. Ordre de retrait de l\'Arbre A :'
 };
 
 // ── Séance pilotée par le Moteur (post-Guyane) — même UI riche, données dynamiques ──
@@ -9313,7 +9280,15 @@ function renderSeance(){
   // 2e séance du même jour (J2 = Z2 + Portage 2, J4 = Z2 long + Portage 1, J5 = AGT + Seuil) — un seul « J2 »
   // devant les deux boutons du jour, pas « J2 … J2 … ».
   let lastJourLbl = null;
+  // v4.33 (17/12) — WC glyco, WC seuil, P1, P2 n'ont pas leur place dans la semaine ENDURANCE (gabarit B :
+  // « Pas de WC ce bloc », manuel ch. 10 ; programme §7). Ils restent accessibles : visibles quand le focus
+  // est Puissance, quand la séance est déjà sélectionnée, ou via « Autres séances ».
+  const M_HORS_SEMAINE_CARDIO = ['wc_glyco','wc_seuil','puissance_1','puissance_2'];
+  const _ci = moteurCycleInfo();
+  const showHors = !!S.moteurShowAll || (_ci && _ci.type==='puissance');
+  let nbCaches = 0;
   MTPL.session_types.forEach(session=>{
+    if(M_HORS_SEMAINE_CARDIO.includes(session.id) && !showHors && current.id!==session.id){ nbCaches++; return; }
     const jourLbl = M_JOURS[session.id];
     if(jourLbl && jourLbl !== lastJourLbl){ selectorWrap.appendChild($('div',{style:sepStyle}, jourLbl)); lastJourLbl = jourLbl; }
     const lockedByPhase = moteurSessionLockedByPhase(session);
@@ -9346,6 +9321,11 @@ function renderSeance(){
       session.nom
     ));
   });
+  if(nbCaches>0 || S.moteurShowAll){
+    selectorWrap.appendChild($('button',{class:'btn btn-ghost btn-sm',style:{fontSize:'10px',padding:'4px 7px'},
+      onclick:()=>{ S.moteurShowAll=!S.moteurShowAll; render(); }},
+      S.moteurShowAll ? '− Masquer WC / P1 / P2' : '+ Autres séances ('+nbCaches+' · WC, P1, P2)'));
+  }
   selectorCard.appendChild(selectorWrap);
   selectorCard.appendChild($('button',{class:'info-btn',style:{marginTop:'6px'},
     onclick:(e)=>{ e.stopPropagation(); showTooltip(e,
