@@ -6635,7 +6635,8 @@ function moteurProtocolFor(ex){
       if(RECON_TESTS.includes(ex.id)) return {nom:'Test (fin de bloc)', format:M_TEST_FORMAT[ex.id], rpe:'9-10', phase:'test', volume_pct:info.volume_pct, prime:true};
       return (barre || traction) ? {nom:'Semaine de tests', format:'2×5 @RIR 3 — volume minimal, le jour est aux tests', rpe:'6', phase:'test', volume_pct:info.volume_pct, prime:true} : null;
     }
-    if(info.phase === 'deplacement') return null;
+    if(info.phase === 'deplacement') return (ex.category==='bas_force' || ex.category==='haut_force')
+      ? {nom:'Déplacement (gabarit D)', format:'3-4×8-12 @RIR 3 — endurance de force, matériel de valise / KB', rpe:'7', phase:'deplacement', volume_pct:80, prime:true} : null;
     if(barre || traction){
       if(info.phase === 'calibrage') return {nom:'Reconstruction · calibrage', prime:true, phase:'calibrage', volume_pct:100, rpe:'7',
         format: barre ? '4×6 @RIR 3 — charge trouvée au ressenti, aucune série maximale ; noter la charge' : '4×4-6 @RIR 3, poids du corps'};
