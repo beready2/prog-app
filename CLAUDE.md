@@ -9,7 +9,7 @@ navigateur du téléphone et dans Firebase, jamais ici).
   `moteur-catalogue-data` (exercices), `moteur-templates-data` (séances), `moteur-periodisation-data`.
 - `sport-pwa-sw.js` (service worker, réseau d'abord) · `sport-pwa-manifest.json`.
 - Documents de référence hors dépôt : dossier Drive « BE READY / Références » — programme d'exécution
-  (`BE_READY_Programme_v5_XX.md`, fait foi pour les décisions), manuel source (doctrine), journal des
+  (`BE_READY_Programme_vX_YY.md`, fait foi pour les décisions), manuel source (doctrine), journal des
   versions ; projet claude.ai « BE READY » — **`claude/etat_physique.md`** (état du fil, boîte d'entrée,
   points ouverts, chantiers app restants). À relire en début de session, à mettre à jour en fin.
 
