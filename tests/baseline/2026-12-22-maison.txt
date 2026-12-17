@@ -358,7 +358,7 @@ Set 2
 Set 3
 +Série
 ●
-Bulgarian Split Squat
+Presse à jambes (1 jambe)
 Bulgarian
 Presse une jambe
 Presse à jambes (1j, guidée)
@@ -366,11 +366,9 @@ Split squat surélevé
 ?
 UNILATÉRAL
 FORMAT
-3×8/jambe
+3×8-10/jambe — G d'abord, la G fixe la charge de la D
 REPOS
 60 s/côté
-TEMPO
-3-1-X-1
 RPE CIBLE
 RIR 2-3
 kg
@@ -483,6 +481,25 @@ SÉRIES EFFECTUÉES:
 Set 1
 Set 2
 Set 3
++Série
+●
+Bulgarian Split Squat
+?
+UNILATERAL CONTROLE
+FORMAT
+2×8/jambe, poids du corps ou léger, descente 3 s
+REPOS
+45 s/côté
+TEMPO
+3-1-X-1
+RPE CIBLE
+contrôle du genou (pas de valgus)
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
 +Série
 ●
 DB Bench incliné
