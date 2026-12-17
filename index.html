@@ -6896,9 +6896,9 @@ function moteurEquipment(){
 // et c'est exactement pour cette raison que la copie du projet (moteur v4.1) et celle du
 // téléphone (v4.1 + écran Accueil + radar groupé) ont divergé sans que personne s'en aperçoive.
 // Toute évolution incrémente ces trois constantes.
-const APP_VERSION = 'moteur v4.41';
+const APP_VERSION = 'moteur v4.42';
 const APP_VERSION_DATE = '17/12/2026';
-const APP_VERSION_NOTE = "v4.41 (17/12) — PROGRAMME DÉPLACEMENT : séances DEP-A et DEP-B (TRX, poignées, roue, élastiques ; KB en option), visibles en mode déplacement, proposées par défaut la semaine du 28/12. — v4.40 (17/12) — FB-B : presse à jambes 1 jambe à la place du Bulgarian (G d'abord) ; Bulgarian léger déplacé en FB-C (contrôle du genou).";
+const APP_VERSION_NOTE = "v4.42 (17/12) — SIMPLIFICATION : Tir et STG = une case à cocher sur l'accueil (onglets retirés) ; en haut de Sport, Ferme / Déplacement / Dépl. + KB en un clic ; séances du bloc classées par jour, jour affiché. — v4.41 (17/12) — PROGRAMME DÉPLACEMENT : séances DEP-A et DEP-B (TRX, poignées, roue, élastiques ; KB en option), visibles en mode déplacement, proposées par défaut la semaine du 28/12.";
 
 
 // ── Jalons : tests, déloads, changements de fenêtre, étapes du retour course ──────────────
@@ -7051,6 +7051,15 @@ function moteurRecon(dateStr){
 function moteurReconProche(){
   const r = (MPER.cycles||{}).reconstruction; if(!r) return null;
   return (todayStr < r.du && todayStr >= dateAddDays(r.du,-7)) ? r : null;
+}
+// v4.42 — semaine-type du bloc (lundi → dimanche), selon le mode : en déplacement hors S2, DEP-A/DEP-B.
+const M_JOURS_DEP = ['dep_a',null,'z2','dep_b',null,'z2',null];
+function moteurJoursSemaine(){
+  const rc = moteurRecon(), rp = moteurReconProche();
+  const w = rc || (rp ? rp.semaines[0] : null);
+  if(!w) return null;
+  if(MS.mode !== 'maison' && w.phase !== 'test') return (w.phase==='deplacement') ? w.jours : M_JOURS_DEP;
+  return w.jours;
 }
 const M_RECON_PHASE_LBL = {calibrage:'Calibrage (RIR 3)', construction:'Construction (RIR 2)', deplacement:'Déplacement — gabarit D', test:'Semaine de tests 3RM'};
 function moteurCycleInfo(){
@@ -8187,8 +8196,6 @@ function render(){
     {id:'accueil',icon:'🏠',lbl:'Accueil'},
     {id:'routine',icon:'☀️',lbl:'Routine'},
     {id:'seance',icon:'🏋️',lbl:'Sport'},
-    {id:'tir',icon:'🔫',lbl:'Tir'},
-    {id:'stg',icon:'🚑',lbl:'STG'},
     {id:'bilan',icon:'📊',lbl:'Bilan'}].forEach(item=>{
     const tab = $('button',{
       class:'nav-tab'+(S.tab===item.id?' active':''),
@@ -9786,44 +9793,15 @@ function renderAccueil(){
     wrap.appendChild(sCard);
   }
 
-  // ── Tir ──
+  // v4.42 (demande de J) — Tir et STG : une case à cocher chacun, plus de carte ni d'onglet dédié.
   (function(){
-    const semTir = TIR_DATA.semaines.find(s=>s.id===MS.tirSemaine) || TIR_DATA.semaines[0];
-    const doneToday = !!(log.tir && log.tir.done);
-    const tCard = $('div',{class:'card',style:{cursor:'pointer',background:doneToday?'#0d2b1f':undefined,borderColor:doneToday?'#10b981':undefined},
-      onclick:()=>{ S.tab='tir'; render(); }});
-    tCard.appendChild($('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'2px'}},
-      $('div',{class:'card-title',style:{marginBottom:'0'}},'🔫 TIR'),
-      doneToday ? $('span',{style:{fontSize:'11px',color:'#10b981',fontWeight:'700'}},'✓ fait') : null
-    ));
-    tCard.appendChild($('div',{style:{display:'flex',alignItems:'center',gap:'10px'}},
-      $('div',{style:{flex:'1',minWidth:'0'}},
-        $('div',{style:{fontSize:'15px',fontWeight:'800'}}, 'S'+semTir.id+' — '+semTir.titre),
-        $('div',{style:{fontSize:'11px',color:'#64748b',marginTop:'2px'}}, 'Phase '+semTir.phase+' · laser 20 min + club 50 cps')
-      ),
-      $('div',{style:{fontSize:'20px',color:'#475569',flexShrink:'0'}},'→')
-    ));
-    wrap.appendChild(tCard);
-  })();
-
-  // ── STG ──
-  (function(){
-    const semStg = STG_DATA.cycle.semaines.find(s=>s.sem===MS.stgSemaine) || STG_DATA.cycle.semaines[0];
-    const doneToday = !!log.stg_quotidien;
-    const gCard = $('div',{class:'card',style:{cursor:'pointer',background:doneToday?'#0d2b1f':undefined,borderColor:doneToday?'#10b981':undefined},
-      onclick:()=>{ S.tab='stg'; render(); }});
-    gCard.appendChild($('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'2px'}},
-      $('div',{class:'card-title',style:{marginBottom:'0'}},'🚑 STG'),
-      doneToday ? $('span',{style:{fontSize:'11px',color:'#10b981',fontWeight:'700'}},'✓ quotidien fait') : null
-    ));
-    gCard.appendChild($('div',{style:{display:'flex',alignItems:'center',gap:'10px'}},
-      $('div',{style:{flex:'1',minWidth:'0'}},
-        $('div',{style:{fontSize:'15px',fontWeight:'800'}}, 'Sem. '+semStg.sem+' — '+semStg.nom),
-        $('div',{style:{fontSize:'11px',color:'#64748b',marginTop:'2px'}}, 'Quotidien 5 min + scénario '+semStg.sem+'/4')
-      ),
-      $('div',{style:{fontSize:'20px',color:'#475569',flexShrink:'0'}},'→')
-    ));
-    wrap.appendChild(gCard);
+    const tirOk = !!(log.tir && log.tir.done), stgOk = !!log.stg_quotidien;
+    const box = (ok,lbl,fn)=>$('label',{style:{display:'flex',alignItems:'center',gap:'10px',padding:'6px 0',cursor:'pointer',fontSize:'14px',fontWeight:'700'}},
+      $('input',{type:'checkbox',checked:ok,style:{width:'20px',height:'20px'},onchange:fn}), lbl);
+    const card = $('div',{class:'card'});
+    card.appendChild(box(tirOk,'🔫 Tir fait aujourd\'hui',()=>{ const lg=getLog(); lg.tir=Object.assign({},lg.tir||{},{done:!tirOk}); saveLog(lg); render(); }));
+    card.appendChild(box(stgOk,'🚑 STG fait aujourd\'hui',()=>{ const lg=getLog(); lg.stg_quotidien=!stgOk; saveLog(lg); render(); }));
+    wrap.appendChild(card);
   })();
 
   // ── carte routine du matin ──
@@ -10008,7 +9986,7 @@ function moteurCurrentSession(){
   if(typeof moteurRecon==='function' && moteurRecon() && MS.currentSessionDay !== todayStr){
     const rc = moteurRecon();
     const dow = (new Date(todayStr+'T12:00:00').getDay()+6)%7;
-    const j = (rc.jours||[])[dow];
+    const j = (moteurJoursSemaine()||[])[dow];
     if(j) S.moteurSessionId = j;
   }
   let current = MTPL.session_types.find(s=>s.id===S.moteurSessionId);
@@ -10023,9 +10001,31 @@ function moteurCurrentSession(){
   if(MS.currentSessionId !== S.moteurSessionId){ MS.currentSessionId = S.moteurSessionId; save('moteur_state', MS); }
   return current;
 }
+// v4.42 (demande de J) — où suis-je, en un clic, en haut de l'onglet Sport. Persistant jusqu'au clic suivant.
+// Le matériel lui-même se règle dans Bilan › Réglages ; « + KB » ajoute/retire seulement le KB.
+function renderModeBar(){
+  const kb = MS.equipDeplacement.includes('kb');
+  const cur = MS.mode==='maison' ? 'ferme' : (kb ? 'dep_kb' : 'dep');
+  const bar = $('div',{class:'seg-ctrl',style:{marginBottom:'8px'}});
+  [['ferme','🏠 Ferme'],['dep','🧳 Déplacement'],['dep_kb','🧳 Dépl. + KB']].forEach(([k,lbl])=>{
+    bar.appendChild($('button',{class:'seg-btn'+(cur===k?' active':''),onclick:()=>{
+      if(cur===k) return;
+      const nouveauMode = k==='ferme' ? 'maison' : 'deplacement';
+      if(MS.mode!==nouveauMode){ MS.mode=nouveauMode; MS.windowStart=todayStr; MS.dureePrevueJours=null; }
+      if(k!=='ferme'){
+        if(!MS.equipDeplacement.length) MS.equipDeplacement=['trx','elastiques','poids_du_corps'];
+        MS.equipDeplacement = MS.equipDeplacement.filter(x=>x!=='kb').concat(k==='dep_kb'?['kb']:[]);
+      }
+      MS.currentSessionDay = null; S.moteurSessionId = null;
+      saveMoteurState(); render();
+    }},lbl));
+  });
+  return bar;
+}
 function renderSeance(){
   moteurMaybeAutoSuggestDelestage();
   const el = $('div',{});
+  el.appendChild(renderModeBar());
 
   // ── Sélecteur compact des séances — statut (couleur), fait cette semaine (barré),
   // pertinent pour le focus (encadré doré). Remplace l'ancienne liste pleine largeur. ──
@@ -10061,9 +10061,14 @@ function renderSeance(){
     : ['wc_glyco','wc_seuil','puissance_1','puissance_2','fb_a','fb_b','fb_c'].concat(MS.mode==='maison'?['dep_a','dep_b']:[]);
   const showHors = !!S.moteurShowAll || (_ci && _ci.type==='puissance');
   let nbCaches = 0;
-  MTPL.session_types.forEach(session=>{
+  // v4.42 (demande de J) — pendant le bloc, séances classées par jour de la semaine-type, jour affiché.
+  const _js = moteurJoursSemaine();
+  const _JLBL = ['LUN','MAR','MER','JEU','VEN','SAM','DIM'];
+  const _first = id => { if(!_js) return 99; const k=_js.indexOf(id); return k<0?99:k; };
+  const _sessOrd = _js ? MTPL.session_types.slice().sort((a,b)=>_first(a.id)-_first(b.id)) : MTPL.session_types;
+  _sessOrd.forEach(session=>{
     if(M_HORS_SEMAINE_CARDIO.includes(session.id) && !showHors && current.id!==session.id){ nbCaches++; return; }
-    const jourLbl = (_ci && _ci.type==='reconstruction') ? null : M_JOURS[session.id];
+    const jourLbl = _js ? (_js.map((x,k)=>x===session.id?_JLBL[k]:null).filter(Boolean).join('·') || null) : M_JOURS[session.id];
     if(jourLbl && jourLbl !== lastJourLbl){ selectorWrap.appendChild($('div',{style:sepStyle}, jourLbl)); lastJourLbl = jourLbl; }
     const lockedByPhase = moteurSessionLockedByPhase(session);
     const target = moteurMissionTarget(session.frequence_cible);
