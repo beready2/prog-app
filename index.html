@@ -5261,8 +5261,8 @@ input,select,textarea{box-sizing:border-box}
 <script id="moteur-periodisation-data" type="application/json">{
   "meta": {
     "nom": "Be Ready — Périodisation bloc qualité",
-    "version": "4.3",
-    "description": "Cycle appliqué automatiquement (le bloc qualité est TOUJOURS actif depuis l'abrogation du gate des 28 jours — Arbre D : c'est le matériel qui décide, pas la durée ; résidu de texte corrigé le 31/08, v4.3), sauf si un focus manuel est choisi (force / puissance / préparation tests / semaine tests), qui prime toujours sur le calcul automatique. Pas de semaine d'adaptation : la puissance suit toujours une semaine de déload de force donc n'a pas besoin de réadaptation, et la force est travaillée toute l'année donc n'en a pas besoin non plus. Chaque bloc de 4 semaines = 3 semaines progressives (léger -> modéré -> pic) sur UNE qualité, puis 1 semaine de déload avant de rebasculer sur l'autre qualité. semaine_du_cycle = floor((jours_ecoules_depuis_debut_fenetre - offset_readaptation) / 7) % 4 + 1, offset_readaptation = 7 j par defaut (Arbre E : la 1re semaine de retour est une READAPTATION hors vague, la vague demarre au jour 8). v4.1: la formule 'cycle_index pair -> force, impair -> puissance' est ABROGEE et retiree -- elle contredisait la regle ci-dessous. Le cycle automatique reste TOUJOURS en bloc Force (pas d'alternance auto vers Puissance) -- Puissance est disponible uniquement via le focus manuel, quand la personne juge que cluster/PAP est approprie ce jour-la (pas de risque poignet/genou). L'aerobie_seuil ne recoit plus de protocole de cycle (Seuil/VO2max progressent par duree/regularite, pas par top-set/cluster, cf manuel). v4.2 (17/12/2026) — BLOC RECONSTRUCTION 21/12/2026 → 07/02/2027 (programme v6_00) : cycles.reconstruction, daté. Pendant ces dates (sans focus manuel), il remplace le cycle Force automatique : calibrage RIR 3, construction RIR 2, semaine de tests 3RM. Raison : trois mois sans séance de force (dernière le 20/09) — on ne maintient pas ce qui est perdu. v4.3 (17/12/2026) — S1 du bloc décalée (lundi 21/12 sans séance, rendez-vous de J) ; champ « jours » par semaine (séance proposée par défaut, lundi → dimanche) ; 3e vélo Z2 facultatif après FB2 (demande de J)."
+    "version": "4.4",
+    "description": "Cycle appliqué automatiquement (le bloc qualité est TOUJOURS actif depuis l'abrogation du gate des 28 jours — Arbre D : c'est le matériel qui décide, pas la durée ; résidu de texte corrigé le 31/08, v4.3), sauf si un focus manuel est choisi (force / puissance / préparation tests / semaine tests), qui prime toujours sur le calcul automatique. Pas de semaine d'adaptation : la puissance suit toujours une semaine de déload de force donc n'a pas besoin de réadaptation, et la force est travaillée toute l'année donc n'en a pas besoin non plus. Chaque bloc de 4 semaines = 3 semaines progressives (léger -> modéré -> pic) sur UNE qualité, puis 1 semaine de déload avant de rebasculer sur l'autre qualité. semaine_du_cycle = floor((jours_ecoules_depuis_debut_fenetre - offset_readaptation) / 7) % 4 + 1, offset_readaptation = 7 j par defaut (Arbre E : la 1re semaine de retour est une READAPTATION hors vague, la vague demarre au jour 8). v4.1: la formule 'cycle_index pair -> force, impair -> puissance' est ABROGEE et retiree -- elle contredisait la regle ci-dessous. Le cycle automatique reste TOUJOURS en bloc Force (pas d'alternance auto vers Puissance) -- Puissance est disponible uniquement via le focus manuel, quand la personne juge que cluster/PAP est approprie ce jour-la (pas de risque poignet/genou). L'aerobie_seuil ne recoit plus de protocole de cycle (Seuil/VO2max progressent par duree/regularite, pas par top-set/cluster, cf manuel). v4.2 (17/12/2026) — BLOC RECONSTRUCTION 21/12/2026 → 07/02/2027 (programme v6_00) : cycles.reconstruction, daté. Pendant ces dates (sans focus manuel), il remplace le cycle Force automatique : calibrage RIR 3, construction RIR 2, semaine de tests 3RM. Raison : trois mois sans séance de force (dernière le 20/09) — on ne maintient pas ce qui est perdu. v4.3 (17/12/2026) — S1 du bloc décalée (lundi 21/12 sans séance, rendez-vous de J) ; champ « jours » par semaine (séance proposée par défaut, lundi → dimanche) ; 3e vélo Z2 facultatif après FB2 (demande de J). v4.4 (17/12/2026) — S1 : FB3 passe au dimanche (après la course) pour ne pas suivre FB2 la veille (poussée, tirage et préhension répétés)."
   },
   "protocoles": {
     "top_set_backoff_leger": {
@@ -5427,17 +5427,17 @@ input,select,textarea{box-sizing:border-box}
           "au": "2026-12-27",
           "phase": "calibrage",
           "volume_pct": 100,
-          "force": "mer FB1 · ven FB2 · sam FB3 — calibrage RIR 3 (lundi : pas de séance)",
+          "force": "mer FB1 · ven FB2 · dim FB3 — calibrage RIR 3 (lundi : pas de séance)",
           "course": "mar + dim, palier en cours",
-          "velo": "jeu Z2 45 min · sam Z2 30-40 min après FB3",
+          "velo": "jeu Z2 45 min · sam Z2 45 min (+ test GOWOD)",
           "jours": [
             null,
             "z2",
             "fb_1",
             "z2",
             "fb_2",
-            "fb_3",
-            "z2"
+            "z2",
+            "fb_3"
           ]
         },
         {
@@ -6481,9 +6481,9 @@ function moteurEquipment(){
 // et c'est exactement pour cette raison que la copie du projet (moteur v4.1) et celle du
 // téléphone (v4.1 + écran Accueil + radar groupé) ont divergé sans que personne s'en aperçoive.
 // Toute évolution incrémente ces trois constantes.
-const APP_VERSION = 'moteur v4.36';
+const APP_VERSION = 'moteur v4.37';
 const APP_VERSION_DATE = '17/12/2026';
-const APP_VERSION_NOTE = "v4.36 (17/12) — BILAN › SOIR : « Corriger la course d'un jour passé » (palier + gêne, 21 derniers jours). Bloc Reconstruction : ses séances (FB3 comprise) apparaissent dès les 7 jours qui précèdent ; semaine 1 décalée (lundi sans séance) ; séance proposée selon le jour lue dans la périodisation ; 3e vélo Z2 facultatif après FB2. — v4.35 (17/12) — BLOC RECONSTRUCTION 21/12 → 07/02 (programme v6_00) : nouvelle séance FB3 (haut, portages, rotation, nuque) ; FB2 hinge = trap bar par défaut ; formats des mouvements principaux pilotés par la phase (calibrage RIR 3 / construction RIR 2 / tests 3RM) ; sélecteur réduit aux séances du bloc ; paliers course R7-R9 (35-45 min) ; carte d'accueil du bloc.";
+const APP_VERSION_NOTE = "v4.37 (17/12) — Bloc Reconstruction, semaine 1 : FB3 déplacée au dimanche après la course (elle suivait FB2 la veille). — v4.36 (17/12) — BILAN › SOIR : « Corriger la course d'un jour passé » (palier + gêne, 21 derniers jours). Bloc Reconstruction : ses séances (FB3 comprise) apparaissent dès les 7 jours qui précèdent ; semaine 1 décalée (lundi sans séance) ; séance proposée selon le jour lue dans la périodisation ; 3e vélo Z2 facultatif après FB2.";
 
 
 // ── Jalons : tests, déloads, changements de fenêtre, étapes du retour course ──────────────
