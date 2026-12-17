@@ -28,291 +28,7 @@ Continu
 Z2 — BASE AÉROBIE. Le socle : c'est elle qui améliore la récupération et rend le reste soutenable. PILOTAGE : respiration nasale EN PREMIER, puissance et FC en repères de suivi. ⚠ Constat 18-19/08 : nasal confortable à 68-75 W alors que la grille Coggan place la Z2 à 49-66 W. NE PAS brider la puissance tant que la nasale est aisée — soit le FTP de 88 W est sous-estimé, soit la grille ne colle pas à ce profil. C'est la respiration qui tranche, pas le tableau.
 
 #### Portage 2 INTROUVABLE
-#### FB1 cursor=pointer
-🏋️ FB1
-⚡ PRIMING — NE PAS FATIGUER
-Échauffement général — corde à sauter
-3-5 min, allure facile
-optionnel
-?
-Déplacements JJB au sol (shrimp + butt scoot)
-optionnel
-?
-CARs Épaule
-optionnel
-?
-CARs Hanche
-optionnel
-?
-⏱ Séance minimum (~25 min)
-Journée chargée ? 4 exercices clés au lieu de la séance complète.
-●
-KB Swing 2 bras — alactique
-Lancer horizontal
-Lancer rotationnel
-Pseudo lancer élastique
-KB swing explosif
-Pompe explosive
-?
-RAPPEL PUISSANCE (OPTIONNEL)
-FORMAT
-2-3×3-5
-REPOS
-⏱ 2min
-RPE CIBLE
-vitesse max · récup complète
-kg (KB)
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-+Série
-●
-Zercher squat
-Zercher
-Trap bar (squat haut)
-Presse à jambes (2j)
-?
-SQUAT
-FORMAT
-Test 3RM (jamais 1RM)
-REPOS
-⏱ 5min
-TEMPO
-3-1-X-1
-RPE CIBLE
-9-10
-kg
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-+Série
-●
-Chin-ups (prise supination)
-?
-TIRAGE VERTICAL LESTE
-FORMAT
-Test max reps strict — pull-ups (pronation)
-REPOS
-⏱ 3min
-RPE CIBLE
-9-10
-kg lesté (PDC de base)
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-+Série
-●
-DB Bench incliné
-?
-PUSH INCLINE VOLUME
-FORMAT
-3×8-12
-REPOS
-⏱ 2min
-RPE CIBLE
-RPE 7-8 · RIR 2-3
-kg/main
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-+Série
-●
-Romanian Deadlift (RDL)
-RDL
-Good morning
-Good morning élastique
-DL trap bar
-?
-HINGE VOLUME
-FORMAT
-2×5 @RIR 3 — volume minimal, le jour est aux tests
-REPOS
-⏱ 3min
-RPE CIBLE
-6
-kg
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-+Série
-●
-Row bûcheron
-?
-TIRAGE HORIZONTAL
-FORMAT
-4×8-12, RIR 2
-REPOS
-⏱ 90s
-TEMPO
-2-1-1-0
-RPE CIBLE
-RPE 8
-kg
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-Set 4
-+Série
-●
-Copenhagen adductor
-?
-ADDUCTEUR PROPHYLAXIE (OPTIONNEL)
-FORMAT
-2×8-10/côté
-REPOS
-⏱ 1min
-RPE CIBLE
-5/10
-kg
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-+Série
-●
-Rotation externe élastique
-?
-PROPHYLAXIE EPAULE
-FORMAT
-2×12/côté
-REPOS
-⏱ 1min
-RPE CIBLE
-5/10
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-+Série
-●
-Face Pull élastique
-?
-PROPHYLAXIE EPAULE (OPTIONNEL)
-FORMAT
-3×15
-REPOS
-⏱ 1min
-RPE CIBLE
-5/10
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-+Série
-●
-TRX leg curl BFR
-TRX leg curl BFR
-Leg curl machine BFR
-Nordic curl
-?
-ISCHIOS (BFR) (OPTIONNEL)
-FORMAT
-BFR 30-15-15-15
-REPOS
-⏱ 30s
-RPE CIBLE
-charge légère 20-30% · échec sur les dernières
-kg
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-+Série
-●
-Air squat BFR
-Air squat BFR
-Leg extension BFR
-?
-FINISHER BFR JAMBES 2 (OPTIONNEL)
-FORMAT
-BFR 30-15-15-15
-REPOS
-⏱ 30s
-RPE CIBLE
-charge légère 20-30% · échec sur les dernières
-kg
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-+Série
-●
-Pallof press élastique
-Pallof press
-Pallof half-kneeling
-Pallof appui décalé
-?
-ANTI-ROTATION
-FORMAT
-3×10-12/côté
-REPOS
-enchaîné
-RPE CIBLE
-contrôle
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-+Série
-●
-Dragon flag
-Hardstyle plank
-Roue abdominale
-Dragon flag
-Hollow hold
-?
-ANTI EXTENSION FINISHER
-FORMAT
-3×5-6 (dragon flag) · 3×10-20 s (hardstyle) · 3×20-30 s (hollow)
-REPOS
-enchaîné
-RPE CIBLE
-contrôle
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-+Série
-●
-Nuque ISO élastique (4 directions)
-?
-COU OPTIONNEL (OPTIONNEL)
-FORMAT
-2×4 dir.×9-10s
-REPOS
-⏱ 60s
-RPE CIBLE
-5/10
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-+Série
-
+#### FB1 INTROUVABLE
 #### Z2 long cursor=pointer
 🏋️ Z2 long
 ⚙️ Configurer la Z2
@@ -367,20 +83,173 @@ Set 1
 Set 2
 +Série
 
-#### FB2 cursor=pointer
-🏋️ FB2
+#### FB2 INTROUVABLE
+#### FB-A cursor=pointer
+🏋️ FB-A
 ⚡ PRIMING — NE PAS FATIGUER
-Échauffement général — corde à sauter
-3-5 min, allure facile
-optionnel
-?
-Déplacements JJB au sol (shrimp + butt scoot)
-optionnel
-?
-CARs Épaule
-optionnel
-?
 CARs Hanche
+optionnel
+⏱ Séance minimum (~25 min)
+Journée chargée ? 4 exercices clés au lieu de la séance complète.
+●
+KB Swing 2 bras — alactique
+Lancer horizontal
+Lancer rotationnel
+Pseudo lancer élastique
+KB swing explosif
+Pompe explosive
+?
+RAPPEL PUISSANCE
+FORMAT
+3×5
+REPOS
+90 s
+RPE CIBLE
+vitesse max · récup complète
+kg (KB)
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Zercher squat
+Zercher
+Trap bar (squat haut)
+Presse à jambes (2j)
+?
+SQUAT
+FORMAT
+Test 3RM (jamais 1RM)
+REPOS
+⏱ 3min
+TEMPO
+3-1-X-1
+RPE CIBLE
+9-10
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Bench plat barre
+?
+PUSH HORIZONTAL PRINCIPAL
+FORMAT
+Test 3RM (jamais 1RM)
+REPOS
+superset chin-ups · 90 s
+RPE CIBLE
+9-10
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Chin-ups (prise supination)
+?
+TIRAGE VERTICAL LESTE
+FORMAT
+Test max reps strict — pull-ups (pronation)
+REPOS
+superset bench · 90 s
+RPE CIBLE
+9-10
+kg lesté (PDC de base)
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Row bûcheron
+?
+TIRAGE HORIZONTAL
+FORMAT
+3×8-10/côté
+REPOS
+60 s
+TEMPO
+2-1-1-0
+RPE CIBLE
+RIR 2-3
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Copenhagen adductor
+?
+ADDUCTEUR PROPHYLAXIE
+FORMAT
+2×8-10/côté
+REPOS
+enchaîné
+RPE CIBLE
+5/10
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+Rotation externe élastique
+?
+PROPHYLAXIE EPAULE
+FORMAT
+2×12/côté
+REPOS
+enchaîné
+RPE CIBLE
+5/10
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+Dragon flag
+Hardstyle plank
+Roue abdominale
+Dragon flag
+Hollow hold
+?
+ANTI EXTENSION FINISHER
+FORMAT
+3×5-6 (dragon flag) · 3×6-10 (roue) · 3×20-30 s (hollow)
+REPOS
+enchaîné
+RPE CIBLE
+contrôle
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+
+#### FB-B cursor=pointer
+🏋️ FB-B
+⚡ PRIMING — NE PAS FATIGUER
+CARs Épaule
 optionnel
 ?
 ⏱ Séance minimum (~25 min)
@@ -393,11 +262,11 @@ Pseudo lancer élastique
 KB swing explosif
 Pompe explosive
 ?
-RAPPEL PUISSANCE (OPTIONNEL)
+RAPPEL PUISSANCE
 FORMAT
-2-3×3-5
+3×5
 REPOS
-⏱ 2 min
+90 s
 RPE CIBLE
 vitesse max · récup complète
 kg
@@ -419,7 +288,7 @@ HINGE LOURD
 FORMAT
 Test 3RM (jamais 1RM) — instrument différent du RDL, nouvelle série de mesure
 REPOS
-⏱ 5min
+⏱ 3min
 RPE CIBLE
 9-10
 kg
@@ -431,46 +300,21 @@ Set 2
 Set 3
 +Série
 ●
-Bench plat barre
+Militaire barre (strict press)
 ?
-PUSH HORIZONTAL PRINCIPAL
+PUSH VERTICAL PRINCIPAL
 FORMAT
-Test 3RM (jamais 1RM)
+2×5 @RIR 3 — volume minimal, le jour est aux tests
 REPOS
-⏱ 5min
+superset pull-ups · 90 s
 RPE CIBLE
-9-10
+6
 kg
 reps
 RPE
 SÉRIES EFFECTUÉES:
 Set 1
 Set 2
-Set 3
-+Série
-●
-Bulgarian Split Squat
-Bulgarian
-Presse une jambe
-Presse à jambes (1j, guidée)
-Split squat surélevé
-?
-UNILATÉRAL
-FORMAT
-3×8-10/j
-REPOS
-⏱ 2min
-TEMPO
-3-1-X-1
-RPE CIBLE
-RPE 7-8 · RIR 2-3
-kg
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
 +Série
 ●
 Pull-ups (prise pronation)
@@ -479,7 +323,7 @@ TIRAGE VERTICAL VOLUME
 FORMAT
 2×5 @RIR 3 — volume minimal, le jour est aux tests
 REPOS
-⏱ 2 min
+superset militaire · 90 s
 RPE CIBLE
 6
 kg lesté (PDC de base)
@@ -490,52 +334,46 @@ Set 1
 Set 2
 +Série
 ●
-Militaire barre (strict press)
+Bulgarian Split Squat
+Bulgarian
+Presse une jambe
+Presse à jambes (1j, guidée)
+Split squat surélevé
 ?
-PUSH VERTICAL PRINCIPAL (OPTIONNEL)
+UNILATÉRAL
 FORMAT
-2×5 @RIR 3 — volume minimal, le jour est aux tests
+3×8/jambe
 REPOS
-⏱ 3min
+60 s/côté
+TEMPO
+3-1-X-1
 RPE CIBLE
-6
+RIR 2-3
 kg
 reps
 RPE
 SÉRIES EFFECTUÉES:
 Set 1
 Set 2
+Set 3
 +Série
 ●
-Copenhagen adductor
+Nordic curl (ischios excentrique)
 ?
-ADDUCTEUR PROPHYLAXIE (OPTIONNEL)
+ISCHIOS EXCENTRIQUE (OPTIONNEL)
 FORMAT
-2×8-10/côté
+3×4-5, descente 3-5 s
 REPOS
-⏱ 1min
+90 s
 RPE CIBLE
-5/10
+contrôle
 kg
 reps
 RPE
 SÉRIES EFFECTUÉES:
 Set 1
 Set 2
-+Série
-●
-Rotation externe élastique
-?
-PROPHYLAXIE ROTATION EXT (OPTIONNEL)
-FORMAT
-2×12/côté
-REPOS
-⏱ 1min
-RPE CIBLE
-5/10
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
+Set 3
 +Série
 ●
 Face Pull élastique
@@ -544,7 +382,7 @@ PROPHYLAXIE EPAULE
 FORMAT
 3×15
 REPOS
-⏱ 1min
+enchaîné
 RPE CIBLE
 5/10
 SÉRIES EFFECTUÉES:
@@ -553,51 +391,14 @@ Set 2
 Set 3
 +Série
 ●
-Extension triceps DB · BFR
+Pallof press élastique
+Pallof press
+Pallof half-kneeling
+Pallof appui décalé
 ?
-FINISHER BFR BRAS (OPTIONNEL)
+ANTI-ROTATION
 FORMAT
-BFR 30-15-15-15
-REPOS
-⏱ 30s
-RPE CIBLE
-charge légère 20-30% · échec sur les dernières
-kg
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-+Série
-●
-Curl biceps DB · BFR
-?
-FINISHER BFR BRAS 2 (OPTIONNEL)
-FORMAT
-BFR 30-15-15-15
-REPOS
-⏱ 30s
-RPE CIBLE
-charge légère 20-30% · échec sur les dernières
-kg
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-+Série
-●
-Dragon flag
-Hardstyle plank
-Roue abdominale
-Dragon flag
-Hollow hold
-?
-ANTI EXTENSION FINISHER
-FORMAT
-3×5-6 (dragon flag) · 3×10-20 s (hardstyle) · 3×20-30 s (hollow)
+3×10-12/côté
 REPOS
 enchaîné
 RPE CIBLE
@@ -608,48 +409,10 @@ SÉRIES EFFECTUÉES:
 Set 1
 Set 2
 Set 3
-+Série
-●
-Russian twist
-Bridge rotation
-Rotation GHD
-Rotation fente bulgare
-Russian twist
-Landmine twist
-Chop/lift contrôlé
-?
-ROTATION PUISSANCE
-FORMAT
-3×10-20s
-REPOS
-enchaîné
-RPE CIBLE
-contrôle
-kg
-reps
-RPE
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
-Set 3
-+Série
-●
-Nuque ISO élastique (4 directions)
-?
-COU OPTIONNEL (OPTIONNEL)
-FORMAT
-2×4 dir.×9-10s
-REPOS
-⏱ 60s
-RPE CIBLE
-5/10
-SÉRIES EFFECTUÉES:
-Set 1
-Set 2
 +Série
 
-#### FB3 cursor=pointer
-🏋️ FB3
+#### FB-C cursor=pointer
+🏋️ FB-C
 ⚡ PRIMING — NE PAS FATIGUER
 CARs Épaule
 optionnel
@@ -676,16 +439,37 @@ Set 2
 Set 3
 +Série
 ●
-Landmine press (unilatéral)
+Romanian Deadlift (RDL)
+RDL
+Good morning
+Good morning élastique
+DL trap bar
 ?
-PUSH VERTICAL
+HINGE VOLUME
 FORMAT
-3×8/bras
+2×5 @RIR 3 — volume minimal, le jour est aux tests
 REPOS
-90 s
+⏱ 2min
+RPE CIBLE
+6
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+DB Bench incliné
+?
+PUSH INCLINE VOLUME
+FORMAT
+3×8-10
+REPOS
+superset landmine row · 90 s
 RPE CIBLE
 RIR 2-3
-kg
+kg/main
 reps
 RPE
 SÉRIES EFFECTUÉES:
@@ -700,7 +484,7 @@ TIRAGE HORIZONTAL
 FORMAT
 3×8-10/côté
 REPOS
-90 s
+superset DB incliné · 90 s
 RPE CIBLE
 RIR 2
 kg
@@ -712,15 +496,15 @@ Set 2
 Set 3
 +Série
 ●
-Pompes (poignées)
+Landmine press (unilatéral)
 ?
-POMPES VOLUME
+PUSH VERTICAL
 FORMAT
-3×max-2 (gilet lesté quand > 20)
+3×8/bras
 REPOS
-90 s
+60 s
 RPE CIBLE
-RIR 2
+RIR 2-3
 kg
 reps
 RPE
@@ -816,21 +600,19 @@ Set 1
 Set 2
 +Série
 ●
-Planche latérale (side plank)
+Calf raise G first
 ?
-PLANCHE LATERALE (OPTIONNEL)
+MOLLETS (OPTIONNEL)
 FORMAT
-2 × 30 s/côté
+3×12-15, genou fléchi puis tendu
 REPOS
-⏱ 2 min
+45 s
 RPE CIBLE
 contrôle
-kg
-reps
-RPE
 SÉRIES EFFECTUÉES:
 Set 1
 Set 2
+Set 3
 +Série
 
 ERRS []

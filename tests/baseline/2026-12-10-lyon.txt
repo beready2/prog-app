@@ -73,7 +73,7 @@ AGT
 Seuil
 J6
 FB2
-+ Autres séances (5)
++ Autres séances (7)
 ?
 🏋️ Z2
 ⚙️ Configurer la Z2
@@ -121,7 +121,7 @@ AGT
 Seuil
 J6
 FB2
-+ Autres séances (5)
++ Autres séances (7)
 ?
 🏋️ Z2
 ⚙️ Configurer la Z2
@@ -194,7 +194,7 @@ AGT
 Seuil
 J6
 FB2
-+ Autres séances (5)
++ Autres séances (7)
 ?
 🏋️ Z2 long
 ⚙️ Configurer la Z2
@@ -562,5 +562,7 @@ Set 1
 Set 2
 +Série
 
-#### FB3 INTROUVABLE
+#### FB-A INTROUVABLE
+#### FB-B INTROUVABLE
+#### FB-C INTROUVABLE
 ERRS []
