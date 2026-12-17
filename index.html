@@ -6897,9 +6897,9 @@ function moteurEquipment(){
 // et c'est exactement pour cette raison que la copie du projet (moteur v4.1) et celle du
 // téléphone (v4.1 + écran Accueil + radar groupé) ont divergé sans que personne s'en aperçoive.
 // Toute évolution incrémente ces trois constantes.
-const APP_VERSION = 'moteur v4.43';
+const APP_VERSION = 'moteur v4.44';
 const APP_VERSION_DATE = '17/12/2026';
-const APP_VERSION_NOTE = "v4.43 (17/12) — SPORT : une ligne par jour (LUN → DIM, aujourd'hui surligné). Sélecteurs de variante sur les créneaux de FB-A/B/C et DEP-A/B (poussées, tirage horizontal, unilatéral, ischios, hinge) ; FB-B ischios = leg curl machine par défaut, nordic en option. — v4.42 (17/12) — SIMPLIFICATION : Tir et STG = une case à cocher sur l'accueil (onglets retirés) ; en haut de Sport, Ferme / Déplacement / Dépl. + KB en un clic ; séances du bloc classées par jour, jour affiché.";
+const APP_VERSION_NOTE = "v4.44 (17/12) — SPORT : jours en flux compact (étiquette du jour + séance, repos omis, aujourd'hui en bleu) ; note de séance en bas de chaque séance. — v4.43 (17/12) — SPORT : une ligne par jour (LUN → DIM, aujourd'hui surligné). Sélecteurs de variante sur les créneaux de FB-A/B/C et DEP-A/B (poussées, tirage horizontal, unilatéral, ischios, hinge) ; FB-B ischios = leg curl machine par défaut, nordic en option.";
 
 
 // ── Jalons : tests, déloads, changements de fenêtre, étapes du retour course ──────────────
@@ -10124,24 +10124,16 @@ function renderSeance(){
         onclick:()=>{ if(!canOpen) return; S.moteurSessionId=session.id; MS.currentSessionId=session.id; MS.currentSessionDay=todayStr; saveMoteurState(); }},
         $('span',{style:{width:'7px',height:'7px',borderRadius:'50%',background:statusColor,flexShrink:'0'}}), session.nom);
     };
+    // v4.44 (J préfère compact) — un seul flux : étiquette du jour + séance, jours de repos omis, aujourd'hui en bleu.
     const dowAuj = (new Date(todayStr+'T12:00:00').getDay()+6)%7;
-    const grid = $('div',{style:{display:'flex',flexDirection:'column',gap:'4px',width:'100%'}});
     _JLBL.forEach((lbl,k)=>{
       const sid = _js[k]; const sess = sid ? MTPL.session_types.find(x=>x.id===sid) : null;
-      const row = $('div',{style:{display:'flex',alignItems:'center',gap:'8px',padding:'3px 6px',borderRadius:'6px',
-        background: k===dowAuj ? '#0f2236' : 'transparent', borderLeft: k===dowAuj ? '3px solid #3a86ff' : '3px solid transparent'}},
-        $('div',{style:{width:'34px',fontSize:'10px',fontWeight:'800',color: k===dowAuj?'#3a86ff':'#64748b'}}, lbl),
-        sess ? btn(sess) : $('span',{style:{fontSize:'11px',color:'#475569'}},'repos'));
-      grid.appendChild(row);
+      if(!sess) return;
+      selectorWrap.appendChild($('div',{style:Object.assign({},sepStyle, k===dowAuj?{color:'#3a86ff'}:{})}, lbl));
+      selectorWrap.appendChild(btn(sess));
     });
-    const autres = MTPL.session_types.filter(x=>!_js.includes(x.id) && !M_HORS_SEMAINE_CARDIO.includes(x.id));
-    if(autres.length) grid.appendChild($('div',{style:{display:'flex',flexWrap:'wrap',gap:'6px',alignItems:'center',paddingLeft:'6px'}},
-      $('div',{style:{width:'34px',fontSize:'10px',fontWeight:'800',color:'#64748b'}},'AUSSI'), ...autres.map(btn)));
-    if(showHors){
-      const cach = MTPL.session_types.filter(x=>M_HORS_SEMAINE_CARDIO.includes(x.id));
-      grid.appendChild($('div',{style:{display:'flex',flexWrap:'wrap',gap:'6px',paddingLeft:'6px'}}, ...cach.map(btn)));
-    }
-    selectorWrap.appendChild(grid);
+    const autres = MTPL.session_types.filter(x=>!_js.includes(x.id) && (!M_HORS_SEMAINE_CARDIO.includes(x.id) || showHors));
+    if(autres.length){ selectorWrap.appendChild($('div',{style:Object.assign({},sepStyle,{color:'#64748b'})},'AUSSI')); autres.forEach(x=>selectorWrap.appendChild(btn(x))); }
   }
   if(nbCaches>0 || S.moteurShowAll){
     selectorWrap.appendChild($('button',{class:'btn btn-ghost btn-sm',style:{fontSize:'10px',padding:'4px 7px'},
@@ -10166,6 +10158,18 @@ function renderSeance(){
   el.appendChild(selectorCard);
 
   renderSessionCards(el, current);
+  // v4.44 (demande de J) — note libre en bas de chaque séance (charges hors grille, exercice ajouté,
+  // ressenti). Persistante par jour + séance. Les séances WC gardent leur propre encadré.
+  if(!/^wc_/.test(current.id)){
+    const nk = 'note_seance_'+current.id;
+    let nv=''; try{ const lg=getLog(); nv=(lg[nk]!=null?lg[nk]:''); }catch(_){}
+    const nc = $('div',{class:'card'});
+    nc.appendChild($('div',{class:'card-title'},'📝 Note de séance'));
+    const ta=$('textarea',{class:'textarea-field',rows:'3',placeholder:'ex : RDL trap bar 2×8 à 70 kg, poignet OK…',value:nv});
+    ta.oninput=(e)=>{ try{ const lg=getLog(); lg[nk]=e.target.value; saveLog(lg); }catch(_){} };
+    nc.appendChild(ta);
+    el.appendChild(nc);
+  }
   return el;
 }
 
