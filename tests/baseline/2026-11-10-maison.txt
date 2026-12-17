@@ -177,6 +177,7 @@ RDL — hors restriction
 Good morning
 Good morning élastique
 DL trap bar — hors restriction
+KB RDL — hors restriction
 substitué
 ?
 HINGE VOLUME
@@ -245,8 +246,9 @@ Set 3
 +Série
 ●
 TRX leg curl BFR
-TRX leg curl BFR
-Leg curl machine BFR
+TRX leg curl
+Leg curl machine
+Nordic assisté (élastique)
 Nordic curl
 ?
 ISCHIOS (BFR) (OPTIONNEL)
@@ -545,6 +547,7 @@ RDL — hors restriction
 Good morning
 Good morning élastique
 DL trap bar — hors restriction
+KB RDL — hors restriction
 substitué
 ?
 HINGE LOURD
@@ -572,6 +575,7 @@ Bulgarian — hors restriction
 Presse une jambe
 Presse à jambes (1j, guidée)
 Split squat surélevé
+KB goblet — hors restriction
 substitué
 ?
 UNILATÉRAL

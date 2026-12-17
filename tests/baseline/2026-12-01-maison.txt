@@ -239,6 +239,10 @@ Set 3
 +Série
 ●
 DB Bench incliné
+Bench barre
+DB incliné
+Pompes sur poignées
+Landmine press — hors restriction
 ?
 PUSH INCLINE VOLUME
 FORMAT
@@ -261,6 +265,7 @@ RDL — hors restriction
 Good morning
 Good morning élastique
 DL trap bar
+KB RDL — hors restriction
 substitué
 ?
 HINGE VOLUME
@@ -281,6 +286,11 @@ Set 3
 +Série
 ●
 Row bûcheron
+Row bûcheron
+Landmine row
+Pendlay row — hors restriction
+Gorilla row — hors restriction
+TRX row
 ?
 TIRAGE HORIZONTAL
 FORMAT
@@ -348,8 +358,9 @@ Set 3
 +Série
 ●
 TRX leg curl BFR
-TRX leg curl BFR
-Leg curl machine BFR
+TRX leg curl
+Leg curl machine
+Nordic assisté (élastique)
 Nordic curl
 ?
 ISCHIOS (BFR) (OPTIONNEL)
@@ -515,6 +526,10 @@ Set 3
 +Série
 ●
 Pompes (poignées)
+Bench barre
+DB incliné
+Pompes sur poignées
+Landmine press — hors restriction
 ?
 POMPES VOLUME
 FORMAT
@@ -694,6 +709,7 @@ RDL — hors restriction
 Good morning
 Good morning élastique
 DL trap bar
+KB RDL — hors restriction
 ?
 HINGE LOURD
 FORMAT
@@ -720,6 +736,10 @@ Set 3
 +Série
 ●
 Bench plat barre
+Bench barre
+DB incliné
+Pompes sur poignées
+Landmine press — hors restriction
 ?
 PUSH HORIZONTAL PRINCIPAL
 FORMAT
@@ -751,6 +771,7 @@ Bulgarian — hors restriction
 Presse une jambe
 Presse à jambes (1j, guidée)
 Split squat surélevé
+KB goblet — hors restriction
 substitué
 ?
 UNILATÉRAL
@@ -790,6 +811,10 @@ Set 4
 +Série
 ●
 Militaire barre (strict press)
+Militaire barre
+Landmine press — hors restriction
+KB press 1 bras — hors restriction
+Haltères press — hors restriction
 ?
 PUSH VERTICAL PRINCIPAL (OPTIONNEL)
 FORMAT

@@ -4081,7 +4081,7 @@ input,select,textarea{box-sizing:border-box}
 {
   "meta": {
     "nom": "Be Ready — Templates de séance",
-    "version": "2.3",
+    "version": "2.4",
     "description": "Couche intermédiaire entre le catalogue d'exercices (exercices individuels) et le moteur de l'app (choix du jour). Chaque type de séance définit ses créneaux (slots) : quelle(s) qualité(s) et catégorie(s) du catalogue chaque slot doit couvrir. L'app résout ensuite chaque slot en un exercice concret selon la fenêtre active (matériel dispo) et les contre-indications du jour, en suivant la chaîne de substituts du catalogue.",
     "regle_bascule": "v4.1 (30/08/2026) — LE GATE DES 28 JOURS EST ABROGÉ. Arbre D : le type de semaine se détermine par le MATÉRIEL disponible, pas par la durée du séjour ; Arbre E : la durée ne décide plus que de la FORME de progression (vague 3+1 si ≥4 semaines connues à l'avance, sinon semaine-type répétée sans vague). Aucune séance n'est verrouillée par la durée de fenêtre : le seul filtre réel est le matériel (windows_ok du catalogue, croisé avec le matériel coché dans l'app) et les contre-indications du jour. Le code applique déjà cette règle (moteurBlocQualiteActive() renvoie true en permanence) ; c'est ce texte qui décrivait encore l'ancienne règle. Le champ 'semaine_classique' de chaque session_type est DÉPRÉCIÉ et neutralisé (toutes les valeurs passées à true) : il est conservé pour compatibilité, il ne doit plus servir à décider quoi que ce soit.",
     "changelog_v1_2": "v1.2 (31/08/2026, chantier 46) — trois corrections, toutes issues de décisions déjà validées par J mais jamais descendues jusqu'à la couche qui pilote la séance réelle. ① CRÉNEAU HINGE LOURD DE FB2 : l'exercice de référence était la trap bar et la note disait « SDT LOURD … Trap bar / DL / RDL au sélecteur ». Le mouvement de référence est le RDL hanches hautes barre du sol (Hinge Lift MTI) ; la trap bar reste au sélecteur à la maison ; le soulevé de terre conventionnel est sorti du sélecteur. ② T2 EN FINISHER DE LA VO2max : l'arbitrage 18 a été validé par J le 30/08 et intégré au programme en v4_68 — l'app ne le portait nulle part, la séance J1 était donc incomplète. Slot ajouté (optionnel, ~4 min). ③ Le statut de la séance T1/T2 disait « remplacé par Portage 2 », ce qui n'est plus vrai que pour T1. Corrigé.",
@@ -4096,7 +4096,8 @@ input,select,textarea{box-sizing:border-box}
     "changelog_v2_0": "v2.0 (17/12/2026, v4.38) — BLOC RECONSTRUCTION, audit de J : FB1/FB2 étaient des compromis d'entretien (militaire OU row, pas les deux ; une seule exposition par pattern sur plusieurs mouvements). Trois séances dédiées au bloc : FB-A (squat · poussée horizontale · tirage vertical lesté), FB-B (hinge · poussée verticale · tirage vertical en volume · unilatéral), FB-C (hinge en volume · poussée inclinée · poussée verticale · tirage horizontal · portages · cou). Chaque pattern reçoit DEUX expositions par semaine. FB3 (créée le matin même) est supprimée. FB1 et FB2 restent intactes pour les semaines à 2 full-body, hors bloc.",
     "changelog_v2_1": "v2.1 (17/12/2026, v4.39) — FB-A : banc à lombaires (back extension) facultatif, 2×12-15 lent — endurance des érecteurs pour le travail de ferme, 3e contact léger du hinge sans charge de préhension. La presse reste au sélecteur du squat (pas de créneau : le genou est le facteur limitant pendant la reprise de course).",
     "changelog_v2_2": "v2.2 (17/12/2026, v4.40) — demande de J : FB-B, l'unilatéral devient la presse à jambes 1 jambe (3×8-10/jambe, G d'abord, la G fixe la charge de la D) — charge guidée et mesurable sur chaque jambe, sans prise d'haltères (poignet) ni limite d'équilibre, pour combler l'asymétrie G/D. Le Bulgarian n'est pas supprimé : il passe en FB-C, léger (2×8/jambe, tempo 3 s), pour garder son rôle propre — le contrôle du genou en appui instable (note du catalogue : la presse complète le Bulgarian sans le remplacer).",
-    "changelog_v2_3": "v2.3 (17/12/2026, v4.41) — PROGRAMME DÉPLACEMENT (demande de J, programme v6_06 §7 bis) : DEP-A et DEP-B, construites pour le matériel qui part TOUJOURS (TRX, poignées, roue, élastiques) ; KB 12-24 kg en option au sélecteur ; salle complète = FB-A / FB-B. Sans plaques balistiques (test éventuel par J plus tard). La charge progresse par l'unilatéral, le tempo, les pauses et la tension d'élastique. Formats propres (format_libre) : la phase du bloc ne les écrase pas."
+    "changelog_v2_3": "v2.3 (17/12/2026, v4.41) — PROGRAMME DÉPLACEMENT (demande de J, programme v6_06 §7 bis) : DEP-A et DEP-B, construites pour le matériel qui part TOUJOURS (TRX, poignées, roue, élastiques) ; KB 12-24 kg en option au sélecteur ; salle complète = FB-A / FB-B. Sans plaques balistiques (test éventuel par J plus tard). La charge progresse par l'unilatéral, le tempo, les pauses et la tension d'élastique. Formats propres (format_libre) : la phase du bloc ne les écrase pas.",
+    "changelog_v2_4": "v2.4 (17/12/2026, v4.43) — FB-B : ischios par défaut au leg curl machine (3×8-12, descente 3 s) ; le nordic (trop dur d'emblée, remarque de J) devient une option du sélecteur avec le nordic assisté et le TRX leg curl. Rôles des séances FB-A/B/C et DEP-A/B rattachés aux sélecteurs de variante (ils n'en avaient aucun)."
   },
   "session_types": [
     {
@@ -4971,10 +4972,10 @@ input,select,textarea{box-sizing:border-box}
         {
           "role": "ischios_excentrique",
           "category": "bas_force",
-          "exercice_pref": "nordic_curl",
+          "exercice_pref": "leg_curl_machine",
           "obligatoire": false,
-          "format_fixe": "3×4-5, descente 3-5 s",
-          "rpe_fixe": "contrôle",
+          "format_fixe": "3×8-12, descente 3 s",
+          "rpe_fixe": "RIR 2",
           "repos": "90 s"
         },
         {
@@ -6896,9 +6897,9 @@ function moteurEquipment(){
 // et c'est exactement pour cette raison que la copie du projet (moteur v4.1) et celle du
 // téléphone (v4.1 + écran Accueil + radar groupé) ont divergé sans que personne s'en aperçoive.
 // Toute évolution incrémente ces trois constantes.
-const APP_VERSION = 'moteur v4.42';
+const APP_VERSION = 'moteur v4.43';
 const APP_VERSION_DATE = '17/12/2026';
-const APP_VERSION_NOTE = "v4.42 (17/12) — SIMPLIFICATION : Tir et STG = une case à cocher sur l'accueil (onglets retirés) ; en haut de Sport, Ferme / Déplacement / Dépl. + KB en un clic ; séances du bloc classées par jour, jour affiché. — v4.41 (17/12) — PROGRAMME DÉPLACEMENT : séances DEP-A et DEP-B (TRX, poignées, roue, élastiques ; KB en option), visibles en mode déplacement, proposées par défaut la semaine du 28/12.";
+const APP_VERSION_NOTE = "v4.43 (17/12) — SPORT : une ligne par jour (LUN → DIM, aujourd'hui surligné). Sélecteurs de variante sur les créneaux de FB-A/B/C et DEP-A/B (poussées, tirage horizontal, unilatéral, ischios, hinge) ; FB-B ischios = leg curl machine par défaut, nordic en option. — v4.42 (17/12) — SIMPLIFICATION : Tir et STG = une case à cocher sur l'accueil (onglets retirés) ; en haut de Sport, Ferme / Déplacement / Dépl. + KB en un clic ; séances du bloc classées par jour, jour affiché.";
 
 
 // ── Jalons : tests, déloads, changements de fenêtre, étapes du retour course ──────────────
@@ -8364,8 +8365,16 @@ function tScoreOf(ep, res){
 // il était reconstruit à chaque carte d'exercice, et surtout il était invisible à l'écran Tests, qui a
 // besoin de savoir si un mouvement de test est atteignable autrement que par un créneau.
 const SWAP_GROUPS = {
-  hinge: { roles:new Set(['hinge_principal','test_hinge_dl','hinge_volume','hinge_lourd']),
-           choices:[['rdl','RDL'],['good_morning','Good morning'],['good_morning_elastique','Good morning élastique'],['trap_bar_deadlift','DL trap bar']] },
+  hinge: { roles:new Set(['hinge_principal','test_hinge_dl','hinge_volume','hinge_lourd','hinge']),
+           choices:[['rdl','RDL'],['good_morning','Good morning'],['good_morning_elastique','Good morning élastique'],['trap_bar_deadlift','DL trap bar'],['kb_rdl','KB RDL']] },
+  // v4.43 — groupes ajoutés pour les séances du bloc (FB-A/B/C) et du déplacement (DEP-A/B), qui n'avaient
+  // aucun sélecteur sur leurs créneaux (remarque de J : « nordic sans alternative »).
+  push_v: { roles:new Set(['push_vertical_principal','push_vertical']),
+           choices:[['militaire_barre','Militaire barre'],['landmine_press','Landmine press'],['kb_press_militaire','KB press 1 bras'],['db_press_vertical','Haltères press']] },
+  push_h: { roles:new Set(['push_horizontal_principal','push_horizontal','push_incline_volume','pompes_volume']),
+           choices:[['bench_plat_barre','Bench barre'],['db_bench_incline','DB incliné'],['pompes_poignees','Pompes sur poignées'],['landmine_press','Landmine press']] },
+  tirage_h: { roles:new Set(['tirage_horizontal']),
+           choices:[['row_bucheron','Row bûcheron'],['landmine_row_meadows','Landmine row'],['pendlay_row','Pendlay row'],['gorilla_row','Gorilla row'],['trx_row','TRX row']] },
   // Zercher ET Front squat sont légitimes : Zercher pour le gainage antérieur, les longs tibias
   // (1m84) et le transfert MMA/terrain ; Front squat pour le standard RSA officiel. Choix libre.
   squat: { roles:new Set(['squat_bilateral','test_rsa_front_squat']),
@@ -8384,8 +8393,8 @@ const SWAP_GROUPS = {
   rotation: { roles:new Set(['rotation_puissance']),
            choices:[['bridge_rotation','Bridge rotation'],['ghd_rotation','Rotation GHD'],['rotation_fente_elastique','Rotation fente bulgare'],['russian_twist','Russian twist'],['landmine_twist','Landmine twist'],['chop_lift_elastique','Chop/lift contrôlé']] },
   // Squat unilatéral genou-dominant : bulgarian (défaut) ou presse une jambe.
-  unilat: { roles:new Set(['unilateral_genou']),
-           choices:[['bulgarian_split_squat','Bulgarian'],['presse_une_jambe','Presse une jambe'],['presse_jambes_1j','Presse à jambes (1j, guidée)'],['split_squat_surelev','Split squat surélevé']] },
+  unilat: { roles:new Set(['unilateral_genou','unilateral_controle','squat_unilateral']),
+           choices:[['bulgarian_split_squat','Bulgarian'],['presse_une_jambe','Presse une jambe'],['presse_jambes_1j','Presse à jambes (1j, guidée)'],['split_squat_surelev','Split squat surélevé'],['kb_goblet_front_squat','KB goblet']] },
   // Rappel puissance (priming FB) : lancer/swing explosif au choix.
   rappel_puiss: { roles:new Set(['rappel_puissance']),
            choices:[['med_ball_horizontal','Lancer horizontal'],['med_ball_rotationnel','Lancer rotationnel'],['pseudo_lancer_rot_elastique','Pseudo lancer élastique'],['kb_swing_alactique_28','KB swing explosif'],['pompe_explosive','Pompe explosive']] },
@@ -8396,8 +8405,8 @@ const SWAP_GROUPS = {
   // Le créneau réel est 'finisher_bfr_jambes_2' (FB1). Ancien rôle conservé pour compatibilité.
            choices:[['air_squat_bfr','Air squat BFR'],['leg_extension_machine','Leg extension BFR']] },
   // Ischios / chaîne post. : TRX leg curl BFR (défaut), leg curl machine BFR, ou RDL 1 jambe (anti-asymétrie).
-  ischios: { roles:new Set(['ischio_jambiers','finisher_bfr_jambes']),
-           choices:[['trx_leg_curl','TRX leg curl BFR'],['leg_curl_machine','Leg curl machine BFR'],['nordic_curl','Nordic curl']] },
+  ischios: { roles:new Set(['ischio_jambiers','finisher_bfr_jambes','ischios_excentrique','ischios']),
+           choices:[['trx_leg_curl','TRX leg curl'],['leg_curl_machine','Leg curl machine'],['nordic_curl_elastique','Nordic assisté (élastique)'],['nordic_curl','Nordic curl']] },
   // AGT rotation : versions explosives seulement (créneau alactique, frais).
   agt_rot: { roles:new Set(['agt_rotation']),
            choices:[['chop_lift_elastique','Chop/lift explosif'],['med_ball_rotationnel','Med ball rotationnel']] },
@@ -10068,8 +10077,9 @@ function renderSeance(){
   const _sessOrd = _js ? MTPL.session_types.slice().sort((a,b)=>_first(a.id)-_first(b.id)) : MTPL.session_types;
   _sessOrd.forEach(session=>{
     if(M_HORS_SEMAINE_CARDIO.includes(session.id) && !showHors && current.id!==session.id){ nbCaches++; return; }
-    const jourLbl = _js ? (_js.map((x,k)=>x===session.id?_JLBL[k]:null).filter(Boolean).join('·') || null) : M_JOURS[session.id];
+    const jourLbl = _js ? null : M_JOURS[session.id];
     if(jourLbl && jourLbl !== lastJourLbl){ selectorWrap.appendChild($('div',{style:sepStyle}, jourLbl)); lastJourLbl = jourLbl; }
+    if(_js) return;   // v4.43 — en semaine de bloc, la grille par jour (plus bas) remplace ce flux
     const lockedByPhase = moteurSessionLockedByPhase(session);
     const target = moteurMissionTarget(session.frequence_cible);
     const done = moteurSessionDoneCountThisWeek(session.id);
@@ -10100,6 +10110,39 @@ function renderSeance(){
       session.nom
     ));
   });
+  // v4.43 (demande de J) — une ligne par jour : LUN … DIM, chaque jour avec sa ou ses séances.
+  if(_js){
+    const btn = (session)=>{
+      const lockedByPhase = moteurSessionLockedByPhase(session);
+      const r = lockedByPhase ? null : moteurResolveSession(session);
+      const canOpen = !lockedByPhase && r.status!=='blocked';
+      const statusColor = lockedByPhase ? '#e63946' : (r.status==='ok' ? '#10b981' : r.status==='partial' ? '#f5a623' : '#e63946');
+      const isSel = current.id===session.id;
+      return $('button',{style:{padding:'6px 9px',borderRadius:'8px',fontSize:'11px',fontWeight:'700',cursor:canOpen?'pointer':'default',
+          border: isSel?'1px solid #3b82f6':'1px solid #1e2d42', background: isSel?'#1a2942':'#111d2e', color: canOpen?'#f0f4f8':'#475569',
+          display:'inline-flex',alignItems:'center',gap:'5px'},
+        onclick:()=>{ if(!canOpen) return; S.moteurSessionId=session.id; MS.currentSessionId=session.id; MS.currentSessionDay=todayStr; saveMoteurState(); }},
+        $('span',{style:{width:'7px',height:'7px',borderRadius:'50%',background:statusColor,flexShrink:'0'}}), session.nom);
+    };
+    const dowAuj = (new Date(todayStr+'T12:00:00').getDay()+6)%7;
+    const grid = $('div',{style:{display:'flex',flexDirection:'column',gap:'4px',width:'100%'}});
+    _JLBL.forEach((lbl,k)=>{
+      const sid = _js[k]; const sess = sid ? MTPL.session_types.find(x=>x.id===sid) : null;
+      const row = $('div',{style:{display:'flex',alignItems:'center',gap:'8px',padding:'3px 6px',borderRadius:'6px',
+        background: k===dowAuj ? '#0f2236' : 'transparent', borderLeft: k===dowAuj ? '3px solid #3a86ff' : '3px solid transparent'}},
+        $('div',{style:{width:'34px',fontSize:'10px',fontWeight:'800',color: k===dowAuj?'#3a86ff':'#64748b'}}, lbl),
+        sess ? btn(sess) : $('span',{style:{fontSize:'11px',color:'#475569'}},'repos'));
+      grid.appendChild(row);
+    });
+    const autres = MTPL.session_types.filter(x=>!_js.includes(x.id) && !M_HORS_SEMAINE_CARDIO.includes(x.id));
+    if(autres.length) grid.appendChild($('div',{style:{display:'flex',flexWrap:'wrap',gap:'6px',alignItems:'center',paddingLeft:'6px'}},
+      $('div',{style:{width:'34px',fontSize:'10px',fontWeight:'800',color:'#64748b'}},'AUSSI'), ...autres.map(btn)));
+    if(showHors){
+      const cach = MTPL.session_types.filter(x=>M_HORS_SEMAINE_CARDIO.includes(x.id));
+      grid.appendChild($('div',{style:{display:'flex',flexWrap:'wrap',gap:'6px',paddingLeft:'6px'}}, ...cach.map(btn)));
+    }
+    selectorWrap.appendChild(grid);
+  }
   if(nbCaches>0 || S.moteurShowAll){
     selectorWrap.appendChild($('button',{class:'btn btn-ghost btn-sm',style:{fontSize:'10px',padding:'4px 7px'},
       onclick:()=>{ S.moteurShowAll=!S.moteurShowAll; render(); }},

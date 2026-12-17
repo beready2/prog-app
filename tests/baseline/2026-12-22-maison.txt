@@ -140,6 +140,10 @@ Set 4
 +Série
 ●
 Bench plat barre
+Bench barre
+DB incliné
+Pompes sur poignées
+Landmine press
 ?
 PUSH HORIZONTAL PRINCIPAL
 FORMAT
@@ -178,6 +182,11 @@ Set 4
 +Série
 ●
 Row bûcheron
+Row bûcheron
+Landmine row
+Pendlay row
+Gorilla row
+TRX row
 ?
 TIRAGE HORIZONTAL
 FORMAT
@@ -303,6 +312,7 @@ RDL
 Good morning
 Good morning élastique
 DL trap bar
+KB RDL
 ?
 HINGE LOURD
 FORMAT
@@ -322,6 +332,10 @@ Set 4
 +Série
 ●
 Militaire barre (strict press)
+Militaire barre
+Landmine press
+KB press 1 bras
+Haltères press
 ?
 PUSH VERTICAL PRINCIPAL
 FORMAT
@@ -363,6 +377,7 @@ Bulgarian
 Presse une jambe
 Presse à jambes (1j, guidée)
 Split squat surélevé
+KB goblet
 ?
 UNILATÉRAL
 FORMAT
@@ -380,15 +395,19 @@ Set 2
 Set 3
 +Série
 ●
-Nordic curl (ischios excentrique)
+Leg curl (machine)
+TRX leg curl
+Leg curl machine
+Nordic assisté (élastique)
+Nordic curl
 ?
 ISCHIOS EXCENTRIQUE (OPTIONNEL)
 FORMAT
-3×4-5, descente 3-5 s
+3×8-12, descente 3 s
 REPOS
 90 s
 RPE CIBLE
-contrôle
+RIR 2
 kg
 reps
 RPE
@@ -466,6 +485,7 @@ RDL
 Good morning
 Good morning élastique
 DL trap bar
+KB RDL
 ?
 HINGE VOLUME
 FORMAT
@@ -484,6 +504,11 @@ Set 3
 +Série
 ●
 Bulgarian Split Squat
+Bulgarian
+Presse une jambe
+Presse à jambes (1j, guidée)
+Split squat surélevé
+KB goblet
 ?
 UNILATERAL CONTROLE
 FORMAT
@@ -503,6 +528,10 @@ Set 2
 +Série
 ●
 DB Bench incliné
+Bench barre
+DB incliné
+Pompes sur poignées
+Landmine press
 ?
 PUSH INCLINE VOLUME
 FORMAT
@@ -521,6 +550,11 @@ Set 3
 +Série
 ●
 Landmine row (Meadows / bûcheron)
+Row bûcheron
+Landmine row
+Pendlay row
+Gorilla row
+TRX row
 ?
 TIRAGE HORIZONTAL
 FORMAT
@@ -539,6 +573,10 @@ Set 3
 +Série
 ●
 Landmine press (unilatéral)
+Militaire barre
+Landmine press
+KB press 1 bras
+Haltères press
 ?
 PUSH VERTICAL
 FORMAT
