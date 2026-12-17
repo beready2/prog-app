@@ -815,7 +815,7 @@ Set 2
 Set 3
 +Série
 ●
-Romanian Deadlift (RDL)
+Soulevé de terre trap bar
 RDL
 Good morning
 Good morning élastique
@@ -1085,4 +1085,5 @@ Set 1
 Set 2
 +Série
 
+#### FB3 INTROUVABLE
 ERRS []

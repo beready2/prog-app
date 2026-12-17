@@ -689,21 +689,27 @@ Set 2
 Set 3
 +Série
 ●
-Good Morning élastique
+Soulevé de terre trap bar
 RDL — hors restriction
 Good morning
 Good morning élastique
 DL trap bar
-substitué
 ?
 HINGE LOURD
-Remplace : Romanian Deadlift (RDL)
 FORMAT
 Top set ×3
 REPOS
 ⏱ 5min
 RPE CIBLE
 RPE 8 · RIR 1-2
+Montée en charge — approches non fatigantes (ne pas chercher la fatigue avant le top set) :
+20 ×5
+60 ×3
+85 ×3
+102.5 ×2
+120 ×3
+107.5 ×5
+Top set ×3 @RIR 1 = triple lourd du jour, PAS un 3RM (le vrai 3RM est réservé aux jours de test). Repos 2-3 min avant le top set.
 kg
 reps
 RPE
@@ -909,4 +915,5 @@ Set 1
 Set 2
 +Série
 
+#### FB3 INTROUVABLE
 ERRS []

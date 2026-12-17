@@ -73,7 +73,7 @@ AGT
 Seuil
 J6
 FB2
-+ Autres séances (4 · WC, P1, P2)
++ Autres séances (5)
 ?
 🏋️ Z2
 ⚙️ Configurer la Z2
@@ -121,7 +121,7 @@ AGT
 Seuil
 J6
 FB2
-+ Autres séances (4 · WC, P1, P2)
++ Autres séances (5)
 ?
 🏋️ Z2
 ⚙️ Configurer la Z2
@@ -194,7 +194,7 @@ AGT
 Seuil
 J6
 FB2
-+ Autres séances (4 · WC, P1, P2)
++ Autres séances (5)
 ?
 🏋️ Z2 long
 ⚙️ Configurer la Z2
@@ -345,11 +345,13 @@ Set 2
 Set 3
 +Série
 ●
-Good Morning élastique
-substitué
+TRX leg curl BFR
+TRX leg curl BFR
+Good morning élastique
+même pattern
 ?
 HINGE LOURD
-Remplace : Romanian Deadlift (RDL)
+Remplace : Soulevé de terre trap bar
 FORMAT
 Top set ×3
 REPOS
@@ -560,4 +562,5 @@ Set 1
 Set 2
 +Série
 
+#### FB3 INTROUVABLE
 ERRS []

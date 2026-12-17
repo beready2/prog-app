@@ -4081,7 +4081,7 @@ input,select,textarea{box-sizing:border-box}
 {
   "meta": {
     "nom": "Be Ready — Templates de séance",
-    "version": "1.8",
+    "version": "1.9",
     "description": "Couche intermédiaire entre le catalogue d'exercices (exercices individuels) et le moteur de l'app (choix du jour). Chaque type de séance définit ses créneaux (slots) : quelle(s) qualité(s) et catégorie(s) du catalogue chaque slot doit couvrir. L'app résout ensuite chaque slot en un exercice concret selon la fenêtre active (matériel dispo) et les contre-indications du jour, en suivant la chaîne de substituts du catalogue.",
     "regle_bascule": "v4.1 (30/08/2026) — LE GATE DES 28 JOURS EST ABROGÉ. Arbre D : le type de semaine se détermine par le MATÉRIEL disponible, pas par la durée du séjour ; Arbre E : la durée ne décide plus que de la FORME de progression (vague 3+1 si ≥4 semaines connues à l'avance, sinon semaine-type répétée sans vague). Aucune séance n'est verrouillée par la durée de fenêtre : le seul filtre réel est le matériel (windows_ok du catalogue, croisé avec le matériel coché dans l'app) et les contre-indications du jour. Le code applique déjà cette règle (moteurBlocQualiteActive() renvoie true en permanence) ; c'est ce texte qui décrivait encore l'ancienne règle. Le champ 'semaine_classique' de chaque session_type est DÉPRÉCIÉ et neutralisé (toutes les valeurs passées à true) : il est conservé pour compatibilité, il ne doit plus servir à décider quoi que ce soit.",
     "changelog_v1_2": "v1.2 (31/08/2026, chantier 46) — trois corrections, toutes issues de décisions déjà validées par J mais jamais descendues jusqu'à la couche qui pilote la séance réelle. ① CRÉNEAU HINGE LOURD DE FB2 : l'exercice de référence était la trap bar et la note disait « SDT LOURD … Trap bar / DL / RDL au sélecteur ». Le mouvement de référence est le RDL hanches hautes barre du sol (Hinge Lift MTI) ; la trap bar reste au sélecteur à la maison ; le soulevé de terre conventionnel est sorti du sélecteur. ② T2 EN FINISHER DE LA VO2max : l'arbitrage 18 a été validé par J le 30/08 et intégré au programme en v4_68 — l'app ne le portait nulle part, la séance J1 était donc incomplète. Slot ajouté (optionnel, ~4 min). ③ Le statut de la séance T1/T2 disait « remplacé par Portage 2 », ce qui n'est plus vrai que pour T1. Corrigé.",
@@ -4091,7 +4091,8 @@ input,select,textarea{box-sizing:border-box}
     "changelog_v1_5": "v1.5 (31/08/2026) — DEUX DECISIONS DE J. (a) PALLOF OBLIGATOIRE EN FB1 : l'anti-rotation etait le seul des trois axes de gainage sans aucun creneau obligatoire dans la semaine. (b) UNE SEULE SOLLICITATION DE ROW PAR SEMAINE, rien a ajouter ni en GTG ni en portage ni en FB2 : la contre-proposition 'row en FB2 supersette au militaire' est ECARTEE. Le tirage horizontal repose donc entierement sur le creneau de FB1 — d'ou son statut obligatoire — et le reequilibrage poussee/tirage devra se faire en RETIRANT de la poussee, pas en ajoutant du tirage.",
     "changelog_v1_6": "v1.6 (01/09/2026) — DECISIONS DE J. (a) MILITAIRE RETIRE DE PORTAGE 2 : poste le moins justifie de la semaine (mouvement en entretien, sans standard externe, deja charge en FB2 et en GTG quotidien, place en 2e serie chargee le soir sur une epaule contrainte). La poussee verticale passe de 3 a 2. (b) UNE SEULE SEANCE DE POMPES, OBLIGATOIRE, en Portage 1 : la poussee horizontale passe de 4 a 3, et Portage 2 redevient une seance de portage unilateral pure. (c) RUSSIAN TWIST (FB2) et DRAGON FLAG deviennent OBLIGATOIRES : avec le Pallof de FB1, les trois axes de gainage ont enfin chacun un creneau obligatoire. RATIO APRES CES TROIS DECISIONS : 3 poussees horizontales + 2 verticales contre 1 tirage horizontal charge + 2 verticaux — contre 4+3 vs 1+2 avant.",
     "changelog_v1_7": "v1.7 (02/09/2026) — ROW A 4 SERIES (J). La contrainte « une seule sollicitation row par semaine » borne la frequence, pas le volume : 3x8-12 -> 4x8-12. Derniere marge disponible sur le ratio poussee/tirage.",
-    "changelog_v1_8": "v1.8 (17/12/2026, v4.33) — séance T1/T2 supprimée : T1 retiré (décision du 22/11, le stage visé ne se fera pas ; doublon du seuil vélo). T2 reste un finisher FACULTATIF de la VO2max (slot t2_finisher, obligatoire:false) — il saute en premier si la semaine se comprime."
+    "changelog_v1_8": "v1.8 (17/12/2026, v4.33) — séance T1/T2 supprimée : T1 retiré (décision du 22/11, le stage visé ne se fera pas ; doublon du seuil vélo). T2 reste un finisher FACULTATIF de la VO2max (slot t2_finisher, obligatoire:false) — il saute en premier si la semaine se comprime.",
+    "changelog_v1_9": "v1.9 (17/12/2026, v4.35) — BLOC RECONSTRUCTION (programme v6_00) : ajout de FB3 (haut du corps, portages, puissance rotationnelle, nuque) ; FB2 : hinge lourd par défaut = trap bar (prise neutre, poignet), le RDL reste au sélecteur. Pendant le bloc, les formats des mouvements principaux viennent de la phase (calibrage / construction / test), pas du créneau."
   },
   "session_types": [
     {
@@ -4677,7 +4678,7 @@ input,select,textarea{box-sizing:border-box}
         {
           "role": "hinge_lourd",
           "category": "bas_force",
-          "exercice_pref": "rdl",
+          "exercice_pref": "trap_bar_deadlift",
           "obligatoire": true,
           "note": "HINGE LOURD top set ×3 — RDL HANCHES HAUTES, BARRE PARTANT DU SOL : c'est le geste du Hinge Lift MTI, donc le mouvement de test ET de travail (décision de J, 30/08 ; programme §2 ter). Sélecteur : trap bar à la maison (prise neutre, poignet G protégé, adaptée aux longs segments). ⚠ Le soulevé de terre CONVENTIONNEL est retiré des priorités et sorti du sélecteur : il n'entre dans aucun score et n'est plus la référence d'aucun créneau. RAMPE avant le top set : ~5×barre à vide → 5×~50% → 3×~70% → 2×~85% → top set ×3. Montée progressive, séries d'approche non comptées comme volume. Prise NUE par défaut — le grip est co-limitant, c'est voulu (rattrapage grip G).",
           "format_fixe": "Top set ×3",
@@ -4803,6 +4804,115 @@ input,select,textarea{box-sizing:border-box}
           "format_fixe": "2×4 dir.×9-10s",
           "rpe_fixe": "5/10",
           "repos": "60s"
+        }
+      ]
+    },
+    {
+      "id": "fb_3",
+      "nom": "FB3",
+      "frequence_cible": "1x/semaine pendant le bloc Reconstruction (samedi, après la course)",
+      "semaine_classique": true,
+      "eligible_bloc_qualite": true,
+      "qualites_prioritaires": [
+        "force_max",
+        "work_capacity"
+      ],
+      "objectif": "FB3 — HAUT DU CORPS · PORTAGES · ROTATION · NUQUE (bloc Reconstruction, programme v6_00).\nPeu de genou : se place le jour de la 2e course, APRÈS elle.\nOuvre par la puissance rotationnelle (frappe, projection), fraîche, récup complète.\nPortages = préhension, gainage sous charge, transfert direct ferme (bûches, sacs, matériel) et opérateur (équipement, blessé).\nNuque au harnais : cou = encaissement d'un choc, d'une chute, d'une saisie.",
+      "slots": [
+        {
+          "role": "echauffement_general",
+          "category": "cars_mobilite",
+          "exercice_pref": "cars_epaule",
+          "obligatoire": false
+        },
+        {
+          "role": "rappel_puissance",
+          "category": "work_capacity_opérateur",
+          "exercice_pref": "med_ball_rotationnel",
+          "obligatoire": true,
+          "format_fixe": "3×4/côté",
+          "rpe_fixe": "vitesse max · récup complète",
+          "repos": "60-90 s"
+        },
+        {
+          "role": "push_vertical",
+          "category": "haut_force",
+          "exercice_pref": "landmine_press",
+          "obligatoire": true,
+          "format_fixe": "3×8/bras",
+          "rpe_fixe": "RIR 2-3",
+          "repos": "90 s"
+        },
+        {
+          "role": "tirage_horizontal",
+          "category": "haut_force",
+          "exercice_pref": "landmine_row_meadows",
+          "obligatoire": true,
+          "format_fixe": "3×8-10/côté",
+          "rpe_fixe": "RIR 2",
+          "repos": "90 s"
+        },
+        {
+          "role": "pompes_volume",
+          "category": "haut_force",
+          "exercice_pref": "pompes_poignees",
+          "obligatoire": true,
+          "format_fixe": "3×max-2 (gilet lesté quand > 20)",
+          "rpe_fixe": "RIR 2",
+          "repos": "90 s"
+        },
+        {
+          "role": "carry",
+          "category": "bas_force",
+          "exercice_pref": "farmer_carry",
+          "obligatoire": true,
+          "format_fixe": "4 × 40 m",
+          "rpe_fixe": "lourd, posture tenue",
+          "repos": "90 s"
+        },
+        {
+          "role": "carry_unilateral",
+          "category": "bas_force",
+          "exercice_pref": "suitcase_carry",
+          "obligatoire": true,
+          "format_fixe": "3 × 30 m/côté",
+          "rpe_fixe": "aucune inclinaison",
+          "repos": "60 s"
+        },
+        {
+          "role": "portage_sandbag",
+          "category": "work_capacity_opérateur",
+          "exercice_pref": "sandbag_work_capacity",
+          "obligatoire": false,
+          "format_fixe": "3 × 40 m (bear hug / épaule)",
+          "rpe_fixe": "encombrant, prise ingrate",
+          "repos": "90 s"
+        },
+        {
+          "role": "pneu",
+          "category": "work_capacity_opérateur",
+          "exercice_pref": "pneu_tirage_traction",
+          "obligatoire": false,
+          "format_fixe": "4 × 20 m",
+          "rpe_fixe": "sous SV1 — tenue, pas conditioning",
+          "repos": "90 s"
+        },
+        {
+          "role": "cou",
+          "category": "prophylaxie_epaule",
+          "exercice_pref": "harnais_tete",
+          "obligatoire": true,
+          "format_fixe": "2 × 12-15 (flexion, extension)",
+          "rpe_fixe": "5-6/10, lent",
+          "repos": "60 s"
+        },
+        {
+          "role": "planche_laterale",
+          "category": "gainage",
+          "exercice_pref": "side_plank",
+          "obligatoire": false,
+          "format_fixe": "2 × 30 s/côté",
+          "rpe_fixe": "contrôle"
         }
       ]
     },
@@ -5151,8 +5261,8 @@ input,select,textarea{box-sizing:border-box}
 <script id="moteur-periodisation-data" type="application/json">{
   "meta": {
     "nom": "Be Ready — Périodisation bloc qualité",
-    "version": "4.1",
-    "description": "Cycle appliqué automatiquement (le bloc qualité est TOUJOURS actif depuis l'abrogation du gate des 28 jours — Arbre D : c'est le matériel qui décide, pas la durée ; résidu de texte corrigé le 31/08, v4.3), sauf si un focus manuel est choisi (force / puissance / préparation tests / semaine tests), qui prime toujours sur le calcul automatique. Pas de semaine d'adaptation : la puissance suit toujours une semaine de déload de force donc n'a pas besoin de réadaptation, et la force est travaillée toute l'année donc n'en a pas besoin non plus. Chaque bloc de 4 semaines = 3 semaines progressives (léger -> modéré -> pic) sur UNE qualité, puis 1 semaine de déload avant de rebasculer sur l'autre qualité. semaine_du_cycle = floor((jours_ecoules_depuis_debut_fenetre - offset_readaptation) / 7) % 4 + 1, offset_readaptation = 7 j par defaut (Arbre E : la 1re semaine de retour est une READAPTATION hors vague, la vague demarre au jour 8). v4.1: la formule 'cycle_index pair -> force, impair -> puissance' est ABROGEE et retiree -- elle contredisait la regle ci-dessous. Le cycle automatique reste TOUJOURS en bloc Force (pas d'alternance auto vers Puissance) -- Puissance est disponible uniquement via le focus manuel, quand la personne juge que cluster/PAP est approprie ce jour-la (pas de risque poignet/genou). L'aerobie_seuil ne recoit plus de protocole de cycle (Seuil/VO2max progressent par duree/regularite, pas par top-set/cluster, cf manuel)."
+    "version": "4.2",
+    "description": "Cycle appliqué automatiquement (le bloc qualité est TOUJOURS actif depuis l'abrogation du gate des 28 jours — Arbre D : c'est le matériel qui décide, pas la durée ; résidu de texte corrigé le 31/08, v4.3), sauf si un focus manuel est choisi (force / puissance / préparation tests / semaine tests), qui prime toujours sur le calcul automatique. Pas de semaine d'adaptation : la puissance suit toujours une semaine de déload de force donc n'a pas besoin de réadaptation, et la force est travaillée toute l'année donc n'en a pas besoin non plus. Chaque bloc de 4 semaines = 3 semaines progressives (léger -> modéré -> pic) sur UNE qualité, puis 1 semaine de déload avant de rebasculer sur l'autre qualité. semaine_du_cycle = floor((jours_ecoules_depuis_debut_fenetre - offset_readaptation) / 7) % 4 + 1, offset_readaptation = 7 j par defaut (Arbre E : la 1re semaine de retour est une READAPTATION hors vague, la vague demarre au jour 8). v4.1: la formule 'cycle_index pair -> force, impair -> puissance' est ABROGEE et retiree -- elle contredisait la regle ci-dessous. Le cycle automatique reste TOUJOURS en bloc Force (pas d'alternance auto vers Puissance) -- Puissance est disponible uniquement via le focus manuel, quand la personne juge que cluster/PAP est approprie ce jour-la (pas de risque poignet/genou). L'aerobie_seuil ne recoit plus de protocole de cycle (Seuil/VO2max progressent par duree/regularite, pas par top-set/cluster, cf manuel). v4.2 (17/12/2026) — BLOC RECONSTRUCTION 21/12/2026 → 07/02/2027 (programme v6_00) : cycles.reconstruction, daté. Pendant ces dates (sans focus manuel), il remplace le cycle Force automatique : calibrage RIR 3, construction RIR 2, semaine de tests 3RM. Raison : trois mois sans séance de force (dernière le 20/09) — on ne maintient pas ce qui est perdu."
   },
   "protocoles": {
     "top_set_backoff_leger": {
@@ -5302,6 +5412,84 @@ input,select,textarea{box-sizing:border-box}
             "force_max": "deload",
             "alactique": "deload"
           }
+        }
+      ]
+    },
+    "reconstruction": {
+      "label": "Bloc Reconstruction",
+      "du": "2026-12-21",
+      "au": "2027-02-07",
+      "minimum_semaine": "2 FB + 1 course + 1 vélo",
+      "semaines": [
+        {
+          "semaine": 1,
+          "du": "2026-12-21",
+          "au": "2026-12-27",
+          "phase": "calibrage",
+          "volume_pct": 100,
+          "force": "FB1 lun · FB2 jeu · FB3 sam — calibrage RIR 3",
+          "course": "mer + sam, palier en cours",
+          "velo": "mar Z2 45 min · ven Z2 60 min"
+        },
+        {
+          "semaine": 2,
+          "du": "2026-12-28",
+          "au": "2027-01-03",
+          "phase": "deplacement",
+          "volume_pct": 80,
+          "force": "2 FB valise + KB (gabarit D), RIR 3",
+          "course": "2 × palier en cours (dehors ou tapis)",
+          "velo": "— (marche rapide 30-45 min si possible)"
+        },
+        {
+          "semaine": 3,
+          "du": "2027-01-04",
+          "au": "2027-01-10",
+          "phase": "construction",
+          "volume_pct": 100,
+          "force": "FB1 · FB2 · FB3 — RIR 2, la charge monte quand c'est propre",
+          "course": "mer + sam, palier en cours",
+          "velo": "mar Z2 45 min · ven Seuil 4-12-4 (jour vert)"
+        },
+        {
+          "semaine": 4,
+          "du": "2027-01-11",
+          "au": "2027-01-17",
+          "phase": "construction",
+          "volume_pct": 100,
+          "force": "idem S3",
+          "course": "idem",
+          "velo": "idem S3"
+        },
+        {
+          "semaine": 5,
+          "du": "2027-01-18",
+          "au": "2027-01-24",
+          "phase": "construction",
+          "volume_pct": 100,
+          "force": "idem S3",
+          "course": "idem",
+          "velo": "idem S3"
+        },
+        {
+          "semaine": 6,
+          "du": "2027-01-25",
+          "au": "2027-01-31",
+          "phase": "construction",
+          "volume_pct": 100,
+          "force": "idem S3",
+          "course": "idem",
+          "velo": "mar Z2 · ven Seuil"
+        },
+        {
+          "semaine": 7,
+          "du": "2027-02-01",
+          "au": "2027-02-07",
+          "phase": "test",
+          "volume_pct": 60,
+          "force": "lun 3RM Zercher + tractions max · jeu 3RM trap bar + bench · sam FB3 léger",
+          "course": "mer palier · sam 45 min si atteint",
+          "velo": "mar test FTP 20 min · ven Z2"
         }
       ]
     }
@@ -6229,9 +6417,9 @@ function moteurEquipment(){
 // et c'est exactement pour cette raison que la copie du projet (moteur v4.1) et celle du
 // téléphone (v4.1 + écran Accueil + radar groupé) ont divergé sans que personne s'en aperçoive.
 // Toute évolution incrémente ces trois constantes.
-const APP_VERSION = 'moteur v4.34';
+const APP_VERSION = 'moteur v4.35';
 const APP_VERSION_DATE = '17/12/2026';
-const APP_VERSION_NOTE = "v4.34 (17/12) — ACCUEIL : la carte de reprise disparaissait après le 06/12 et emportait les paliers course R1-R6 ; elle reste affichée (couleur du jour + palier conseillé + courbe de gêne). — v4.33 (17/12) — GTG : Militaire et Dead Hang retirés (anciennes entrées du journal toujours lisibles). SEMAINE : séance T1/T2 supprimée (T1 retiré ; T2 reste un finisher facultatif de la VO2max) ; WC glyco, WC seuil, P1 et P2 masqués du sélecteur tant que le focus n'est pas Puissance, accessibles par « Autres séances ».";
+const APP_VERSION_NOTE = "v4.35 (17/12) — BLOC RECONSTRUCTION 21/12 → 07/02 (programme v6_00) : nouvelle séance FB3 (haut, portages, rotation, nuque) ; FB2 hinge = trap bar par défaut ; formats des mouvements principaux pilotés par la phase (calibrage RIR 3 / construction RIR 2 / tests 3RM) ; sélecteur réduit aux séances du bloc ; paliers course R7-R9 (35-45 min) ; carte d'accueil du bloc. — v4.34 (17/12) — ACCUEIL : la carte de reprise disparaissait après le 06/12 et emportait les paliers course R1-R6 ; elle reste affichée (couleur du jour + palier conseillé + courbe de gêne).";
 
 
 // ── Jalons : tests, déloads, changements de fenêtre, étapes du retour course ──────────────
@@ -6246,6 +6434,11 @@ const APP_VERSION_NOTE = "v4.34 (17/12) — ACCUEIL : la carte de reprise dispar
 // Vague 3+1 de la fenêtre maison (démarrage jour 8 = 19/08, Arbre E) : S1 19-25/08 · S2 26/08-01/09 ·
 // S3 02-08/09 · S4 déload 09-15/09 · S1 16-22/09 · S2 23-29/09 · S3 pic 30/09-06/10 · S4 07-11/10.
 const M_JALONS = [
+  // v4.35 — bloc Reconstruction (programme v6_00)
+  {date:'2026-12-21', label:'BLOC RECONSTRUCTION — 21/12 → 07/02 (programme v6_00)', type:'fenetre',
+   note:'3 full-body (FB1 lun · FB2 jeu · FB3 sam), 2 courses (mer, sam), 2 vélos (mar, ven). Calibrage RIR 3 en S1, construction RIR 2 de S3 à S6, tests 3RM en S7. Minimum : 2 FB + 1 course + 1 vélo.'},
+  {date:'2027-02-01', label:'TESTS — 3RM Zercher, trap bar, bench · tractions max · FTP 20 min', type:'test',
+   note:'Nouvelles références après trois mois d\'arrêt. Jamais de 1RM.'},
   // ── Calendrier de fin d'année — communiqué par J le 02/09 ────────────────
   // Les deux fenêtres « post-fêtes » qui traînaient depuis juillet sont remplacées par des dates réelles.
   {date:'2026-10-24', label:'Retour maison — RÉADAPTATION (1re semaine hors vague, Arbre E)', type:'fenetre',
@@ -6366,12 +6559,26 @@ function moteurCycleType(){
 }
 // Le focus manuel (Force / Puissance / Préparation tests / Semaine tests) prime toujours
 // sur le calcul automatique du cycle. 'auto' = laisser le cycle Force décider.
+// v4.35 (17/12) — BLOC RECONSTRUCTION daté (périodisation 4.2, programme v6_00). Prime sur le cycle Force
+// automatique pendant ses dates ; le focus manuel prime toujours sur lui.
+function moteurRecon(dateStr){
+  const r = (MPER.cycles||{}).reconstruction; if(!r) return null;
+  const d = dateStr || todayStr;
+  if(d < r.du || d > r.au) return null;
+  const w = r.semaines.find(x=>d>=x.du && d<=x.au);
+  return w ? Object.assign({bloc:r}, w) : null;
+}
+const M_RECON_PHASE_LBL = {calibrage:'Calibrage (RIR 3)', construction:'Construction (RIR 2)', deplacement:'Déplacement — gabarit D', test:'Semaine de tests 3RM'};
 function moteurCycleInfo(){
   if(MS.focusManuel && MS.focusManuel !== 'auto'){
     const f = MPER.focus_manuel[MS.focusManuel];
     if(f) return {type: MS.focusManuel, typeLabel: f.label, phase: 'focus_manuel',
       volume_pct: f.volume_pct, protocole_par_qualite: f.protocole_par_qualite, manuel: true};
   }
+  const rc = moteurRecon();
+  if(rc) return {type:'reconstruction', typeLabel:rc.bloc.label+' S'+rc.semaine+'/'+rc.bloc.semaines.length,
+    phase:rc.phase, volume_pct:rc.volume_pct, semaine:rc.semaine, manuel:false,
+    protocole_par_qualite:{alactique:'primer_alactique_ref'}};
   const w = moteurCycleWeek();
   const type = moteurCycleType();
   if(!w || !type) return null;
@@ -6406,6 +6613,7 @@ const M_TEST_FORMAT = {
   // Le deadlift conventionnel est RETIRÉ des mouvements de test (programme §0, manuel v4.34) : le Hinge
   // Lift de MTI est un tirage hanches hautes, que le RDL barre-du-sol reproduit. Entrée supprimée.
   militaire_barre:'Test 3RM (jamais 1RM)', bench_plat_barre:'Test 3RM (jamais 1RM)',
+  trap_bar_deadlift:'Test 3RM (jamais 1RM) — instrument différent du RDL, nouvelle série de mesure',
   pendlay_row:'Test 3RM (jamais 1RM)', rdl:'Test 3RM (jamais 1RM)', zercher_squat:'Test 3RM (jamais 1RM)',
   front_squat:'Test 3RM (RSA MTI — jamais 1RM)', chin_ups:'Test max reps strict — pull-ups (pronation)'
 };
@@ -6417,6 +6625,25 @@ function moteurProtocolFor(ex){
     const protoId = info.protocole_par_qualite.alactique;
     const p = MPER.protocoles[protoId];
     return {nom:p.nom, format:p.format, rpe:p.rpe, phase:info.phase, volume_pct:info.volume_pct};
+  }
+  // v4.35 — BLOC RECONSTRUCTION : le format des mouvements principaux vient de la PHASE et prime sur le
+  // format_fixe du créneau (prime:true) — sinon le « Top set ×3 » des créneaux FB1/FB2 s'afficherait en calibrage.
+  if(info.type === 'reconstruction'){
+    const barre = M_FORCE_TOPSET.has(ex.id), traction = (ex.id==='chin_ups' || ex.id==='pull_ups_pronation');
+    if(info.phase === 'test'){
+      const RECON_TESTS = ['zercher_squat','trap_bar_deadlift','bench_plat_barre','chin_ups'];
+      if(RECON_TESTS.includes(ex.id)) return {nom:'Test (fin de bloc)', format:M_TEST_FORMAT[ex.id], rpe:'9-10', phase:'test', volume_pct:info.volume_pct, prime:true};
+      return (barre || traction) ? {nom:'Semaine de tests', format:'2×5 @RIR 3 — volume minimal, le jour est aux tests', rpe:'6', phase:'test', volume_pct:info.volume_pct, prime:true} : null;
+    }
+    if(info.phase === 'deplacement') return null;
+    if(barre || traction){
+      if(info.phase === 'calibrage') return {nom:'Reconstruction · calibrage', prime:true, phase:'calibrage', volume_pct:100, rpe:'7',
+        format: barre ? '4×6 @RIR 3 — charge trouvée au ressenti, aucune série maximale ; noter la charge' : '4×4-6 @RIR 3, poids du corps'};
+      return {nom:'Reconstruction · construction', prime:true, phase:'construction', volume_pct:100, rpe:'8',
+        format: barre ? '4×5 @RIR 2 — +2,5 kg (bas) / +1,25 à 2,5 kg (haut) dès que les 4 séries sont propres'
+                      : '4×5 @RIR 2 — lest +1 à 2,5 kg quand les 4 séries sont propres'};
+    }
+    return null;
   }
   // Focus tests — format spécifique par exercice, sinon pas de protocole affiché pour cet exercice.
   if(MS.focusManuel === 'semaine_tests'){
@@ -7167,7 +7394,7 @@ function computeFlags(){
     // partout ailleurs dans le moteur : léger ~7, modéré ~8, pic ~9. Déload : le top set reste géré à
     // RPE élevé mais le volume est divisé par deux — le ressenti moyen de la semaine est donc plus bas,
     // 6 est la meilleure estimation disponible sans donnée mesurée dédiée à ce signal précis.
-    const M_PRESCRIT_PAR_PHASE = {leger:7, modere:8, pic:9, deload:6, focus_manuel:7};
+    const M_PRESCRIT_PAR_PHASE = {leger:7, modere:8, pic:9, deload:6, focus_manuel:7, calibrage:7, construction:8, deplacement:7, test:8};
     const prescrit = (phase && M_PRESCRIT_PAR_PHASE[phase]) || 7;
     if(avg>prescrit+2)
       flags.push({lvl:'red',icon:'🔴',metric:`RPE moyen ${avg.toFixed(1)}/10 (prescrit ~${prescrit})`,msg: phase==='deload' ? 'Fatigue élevée MALGRÉ le déload en cours — signal à ne pas ignorer, ce n\'est pas juste « pousser le déload plus loin ».' : 'Fatigue accumulée importante. Déload cette semaine conseillé — réduire charges de 30% et couper 1 séance.'});
@@ -7302,6 +7529,13 @@ try {
 const V_COULEUR = {1:'#3b82f6', 2:'#8b5cf6', 3:'#e63946', 4:'#10b981'};
 function appVague(){
   try{
+    const rc = (typeof moteurRecon==='function') ? moteurRecon() : null;
+    if(rc && !(MS.focusManuel && MS.focusManuel!=='auto')){
+      const n = rc.bloc.semaines.length;
+      return {court:'Reconstruction S'+rc.semaine+'/'+n+' · '+M_RECON_PHASE_LBL[rc.phase], long:'RECONSTRUCTION', tag:'Semaine '+rc.semaine+'/'+n,
+        color: rc.phase==='test' ? '#e63946' : rc.phase==='deplacement' ? '#f5a623' : '#3b82f6', pct:(rc.semaine/n)*100, deload:false, semaine:rc.semaine,
+        aide:'Bloc Reconstruction 21/12 → 07/02 (programme v6_00) : 3 full-body, 2 courses, 2 vélos par semaine. Minimum : '+rc.bloc.minimum_semaine+'.'};
+    }
     if(typeof moteurEnReadaptation === 'function' && moteurEnReadaptation()){
       return {court:'Réadaptation · hors vague', long:'Réadaptation', tag:'Hors vague',
         color:'#f5a623', pct:0, deload:false, semaine:null,
@@ -8824,13 +9058,23 @@ const PALIERS_COURSE = [
    role:'Premier continu au-delà du seuil d\'aujourd\'hui.'},
   {id:'R6', fmt:'25 min continu, puis 30', course:'25 → 30', seance:'35-40',
    deroule:['5 min marche rapide','25 min course continue (30 à la séance suivante si 0-1/10)','5 min marche'],
-   role:'Validé à 30 min propres : l\'intensité course se rouvre (6×30/30).'}
+   role:'v4.35 : validé à 30 min propres, on CONTINUE EN DURÉE (R7). L\'intensité course attend R9 (un paramètre à la fois).'},
+  // v4.35 (17/12, programme v6_00) — paliers ajoutés : le volume avant l'intensité.
+  {id:'R7', fmt:'35 min continu', course:35, seance:45,
+   deroule:['5 min marche rapide','35 min course continue','5 min marche'],
+   role:'Au-delà de tout ce qui a été couru depuis août. FC ≤ 145.'},
+  {id:'R8', fmt:'40 min continu', course:40, seance:50,
+   deroule:['5 min marche rapide','40 min course continue','5 min marche'],
+   role:'Peut se faire dehors (plat) si R7 est propre sur tapis.'},
+  {id:'R9', fmt:'45 min continu', course:45, seance:55,
+   deroule:['5 min marche rapide','45 min course continue','5 min marche'],
+   role:'Objectif du bloc. Validé deux fois propre : le bloc suivant rouvre l\'intensité (6×30/30 sur une des deux courses).'}
 ];
-const PALIERS_CONSIGNES = 'Tapis 1 % · allure Z2 pilotée à la respiration (tu peux parler par phrases) · métronome 166 pas/min · 2 séances/semaine, jamais deux jours de suite ni le lendemain d\'une séance jambes. Gêne 0-3/10 stable : on continue · > 3, qui monte d\'un segment à l\'autre ou qui change la foulée : finir en marchant, palier inférieur la fois suivante · lendemain matin pas à zéro : palier inférieur · monter = 2 séances de suite à 0-1/10 et rien le lendemain.';
+const PALIERS_CONSIGNES = 'FC ≤ 145 (adaptation assumée : SV1 labo 153, bascule nasale 145-149) · tapis 1 % · allure Z2 pilotée à la respiration (tu peux parler par phrases) · métronome 166 pas/min · 2 séances/semaine, jamais deux jours de suite ni le lendemain d\'une séance jambes. Gêne 0-3/10 stable : on continue · > 3, qui monte d\'un segment à l\'autre ou qui change la foulée : finir en marchant, palier inférieur la fois suivante · lendemain matin pas à zéro : palier inférieur · monter = 2 séances de suite à 0-1/10 et rien le lendemain.';
 function renderPaliersDetail(courantId, ouvert){
   const d = $('details',{style:{marginTop:'6px'}});
   if(ouvert) d.setAttribute('open','open');
-  d.appendChild($('summary',{style:{fontSize:'11.5px',fontWeight:'700',color:'#3a86ff',cursor:'pointer'}},'Détail des paliers R1 → R6'));
+  d.appendChild($('summary',{style:{fontSize:'11.5px',fontWeight:'700',color:'#3a86ff',cursor:'pointer'}},'Détail des paliers R1 → R9'));
   PALIERS_COURSE.forEach(p=>{
     const cur = p.id===courantId;
     d.appendChild($('div',{style:{border:'1px solid '+(cur?'#3a86ff':'#334155'),background:cur?'#3a86ff14':'transparent',borderRadius:'8px',padding:'7px 9px',marginTop:'6px'}},
@@ -8890,7 +9134,7 @@ function renderRepriseCard(){
   const card = $('div',{class:'card',style:{borderColor:'#3a86ff',borderWidth:'1.5px'}});
   // v4.34 (17/12) — la carte disparaissait après le 06/12 et emportait avec elle les paliers course R1-R6
   // (signalé par J). Après la reprise, elle reste affichée : couleur du jour + palier course.
-  card.appendChild($('div',{class:'card-title'}, apres ? '🧭 COULEUR DU JOUR · COURSE' : '🧭 REPRISE 09/11 → 06/12'));
+  card.appendChild($('div',{class:'card-title'}, apres ? (moteurRecon() ? '🧭 BLOC RECONSTRUCTION 21/12 → 07/02' : '🧭 COULEUR DU JOUR · COURSE') : '🧭 REPRISE 09/11 → 06/12'));
   // couleur du jour
   const cj = couleurDuJour();
   if(cj.c){
@@ -8907,9 +9151,27 @@ function renderRepriseCard(){
       '🩹 '+(r.niveau>=2?'Restriction STRICTE':'Restriction modérée')+' — '+(M_CONTRA_LABEL[r.contra]||r.contra).split(' — ')[0]+(r.au?' (jusqu\'au '+r.au.split('-').reverse().slice(0,2).join('/')+')':'')+' · '+(r.note||'')));
   });
   if(apres){
+    const rc = moteurRecon();
+    if(rc){
+      const row = (k,v)=>$('div',{style:{display:'flex',gap:'8px',fontSize:'12px',padding:'3px 0'}},
+        $('div',{style:{width:'62px',color:'#64748b',flexShrink:'0'}},k), $('div',{style:{flex:'1'}},v));
+      card.appendChild($('div',{style:{fontSize:'11px',fontWeight:'800',color:'#3a86ff',margin:'4px 0 2px'}},
+        'RECONSTRUCTION · SEMAINE '+rc.semaine+'/'+rc.bloc.semaines.length+' · '+M_RECON_PHASE_LBL[rc.phase]));
+      card.appendChild(row('Force', rc.force));
+      card.appendChild(row('Course', rc.course));
+      card.appendChild(row('Vélo', rc.velo));
+      let n=0; const jsd = new Date(); const dow = (jsd.getDay()+6)%7; const lundi = dateAddDays(todayStr,-dow);
+      for(let d=lundi; d<=todayStr; d=dateAddDays(d,1)){
+        const sv = ((load('log:'+d)||{}).soir||{}).seance;
+        if(sv==='faite'||sv==='partielle'||sv==='modifiee') n++;
+      }
+      card.appendChild($('div',{style:{fontSize:'12px',fontWeight:'700',margin:'4px 0',color:n>=4?'#10b981':'#f5a623'}},
+        'Jours d\'entraînement cette semaine : '+n+' — minimum '+rc.bloc.minimum_semaine));
+    }
     const pc = palierCourseConseille();
     const pf = (PALIERS_COURSE.find(p=>p.id===pc.id)||{}).fmt||'';
     card.appendChild($('div',{style:{fontSize:'12px',padding:'3px 0'}},'🏃 Palier conseillé '+pc.id+' : '+pf));
+    card.appendChild($('div',{style:{fontSize:'10.5px',color:'#94a3b8'}},'Pour que le palier avance : Bilan › Soir › Course, noter le palier couru ET la gêne max (0 = aucune).'));
     card.appendChild($('div',{style:{fontSize:'10.5px',color:'#64748b'}}, pc.motif));
     card.appendChild(renderPaliersDetail(pc.id, false));
     const cbs = courbesReprise();
@@ -9253,6 +9515,14 @@ function moteurCurrentSession(){
   // séance réellement en cours — le bug qu'Accueil affichait (signalé par J le 11/09). On resynchronise
   // depuis MS.currentSessionId (persisté) avant de chercher un repli.
   if(!S.moteurSessionId && MS.currentSessionId) S.moteurSessionId = MS.currentSessionId;
+  // v4.35 — bloc Reconstruction : tant que J n'a rien choisi AUJOURD'HUI, la séance proposée est celle du jour
+  // de la semaine-type (lun FB1 · mar Z2 vélo · mer Z2 course · jeu FB2 · ven Z2 long / Seuil · sam FB3 · dim repos → FB1).
+  if(typeof moteurRecon==='function' && moteurRecon() && MS.currentSessionDay !== todayStr){
+    const rc = moteurRecon();
+    const dow = (new Date(todayStr+'T12:00:00').getDay()+6)%7;
+    const ven = (rc.phase==='construction') ? 'seuil' : 'z2_long';
+    S.moteurSessionId = ['fb_1','z2','z2','fb_2',ven,'fb_3','fb_1'][dow];
+  }
   let current = MTPL.session_types.find(s=>s.id===S.moteurSessionId);
   const currentStillOk = current && !moteurSessionLockedByPhase(current) && moteurResolveSession(current).status!=='blocked';
   if(!current || !currentStillOk){
@@ -9296,13 +9566,16 @@ function renderSeance(){
   // v4.33 (17/12) — WC glyco, WC seuil, P1, P2 n'ont pas leur place dans la semaine ENDURANCE (gabarit B :
   // « Pas de WC ce bloc », manuel ch. 10 ; programme §7). Ils restent accessibles : visibles quand le focus
   // est Puissance, quand la séance est déjà sélectionnée, ou via « Autres séances ».
-  const M_HORS_SEMAINE_CARDIO = ['wc_glyco','wc_seuil','puissance_1','puissance_2'];
   const _ci = moteurCycleInfo();
+  // v4.35 — pendant le bloc Reconstruction, seules ses séances sont au premier plan.
+  const M_HORS_SEMAINE_CARDIO = (_ci && _ci.type==='reconstruction')
+    ? MTPL.session_types.map(x=>x.id).filter(id=>!['fb_1','fb_2','fb_3','z2','z2_long','seuil'].includes(id))
+    : ['wc_glyco','wc_seuil','puissance_1','puissance_2','fb_3'];
   const showHors = !!S.moteurShowAll || (_ci && _ci.type==='puissance');
   let nbCaches = 0;
   MTPL.session_types.forEach(session=>{
     if(M_HORS_SEMAINE_CARDIO.includes(session.id) && !showHors && current.id!==session.id){ nbCaches++; return; }
-    const jourLbl = M_JOURS[session.id];
+    const jourLbl = (_ci && _ci.type==='reconstruction') ? null : M_JOURS[session.id];
     if(jourLbl && jourLbl !== lastJourLbl){ selectorWrap.appendChild($('div',{style:sepStyle}, jourLbl)); lastJourLbl = jourLbl; }
     const lockedByPhase = moteurSessionLockedByPhase(session);
     const target = moteurMissionTarget(session.frequence_cible);
@@ -9328,7 +9601,7 @@ function renderSeance(){
         opacity: lockedByPhase?0.5:1,
         display:'inline-flex', alignItems:'center', gap:'5px'
       },
-      onclick:()=>{ if(!canOpen) return; S.moteurSessionId=session.id; MS.currentSessionId=session.id; saveMoteurState(); }
+      onclick:()=>{ if(!canOpen) return; S.moteurSessionId=session.id; MS.currentSessionId=session.id; MS.currentSessionDay=todayStr; saveMoteurState(); }
     },
       $('span',{style:{width:'7px',height:'7px',borderRadius:'50%',background:statusColor,flexShrink:'0'}}),
       session.nom
@@ -9337,7 +9610,7 @@ function renderSeance(){
   if(nbCaches>0 || S.moteurShowAll){
     selectorWrap.appendChild($('button',{class:'btn btn-ghost btn-sm',style:{fontSize:'10px',padding:'4px 7px'},
       onclick:()=>{ S.moteurShowAll=!S.moteurShowAll; render(); }},
-      S.moteurShowAll ? '− Masquer WC / P1 / P2' : '+ Autres séances ('+nbCaches+' · WC, P1, P2)'));
+      S.moteurShowAll ? '− Masquer les autres séances' : '+ Autres séances ('+nbCaches+')'));
   }
   selectorCard.appendChild(selectorWrap);
   selectorCard.appendChild($('button',{class:'info-btn',style:{marginTop:'6px'},
@@ -9688,8 +9961,8 @@ function renderSessionCards(el, session){
     // 2 min, RDL (volume → HINGE LOURD de FB2) 2-3 min : les deux séries les plus lourdes de la semaine
     // étaient sous-récupérées à l'écran. Les 75 valeurs concernées ont été portées dans les créneaux
     // (templates v1.3), corrigées là où elles contredisaient le programme.
-    let format = slot.format_fixe ? slot.format_fixe : (proto ? proto.format : moteurDefaultFormat(ex));
-    const rpeCible = slot.rpe_fixe ? slot.rpe_fixe : (proto ? proto.rpe : (moteurDefaultRpe(ex) || null));
+    let format = (proto && proto.prime) ? proto.format : (slot.format_fixe ? slot.format_fixe : (proto ? proto.format : moteurDefaultFormat(ex)));
+    const rpeCible = (proto && proto.prime) ? proto.rpe : (slot.rpe_fixe ? slot.rpe_fixe : (proto ? proto.rpe : (moteurDefaultRpe(ex) || null)));
 
     // v4.14 (chantier v6-2, demande de J du 04/09) — SÉLECTEUR SEUIL : modalité (vélo/course) + semaine
     // de progression S1-S8, au lieu d'une seule note statique « Progression S1→S8 » à interpréter soi-même.
@@ -10361,11 +10634,11 @@ function renderBilan(){
     if(blocActive && !moteurEnReadaptation()){
       const cyc = moteurCycleInfo();
       const phaseLbl = {leger:'Semaine 1 — Léger', modere:'Semaine 2 — Modéré', pic:'Semaine 3 — Pic',
-        deload:'Semaine 4 — Déload (volume −50 %, intensité maintenue)', focus_manuel:'Focus manuel actif'}[cyc.phase] || cyc.phase;
+        deload:'Semaine 4 — Déload (volume −50 %, intensité maintenue)', focus_manuel:'Focus manuel actif'}[cyc.phase] || M_RECON_PHASE_LBL[cyc.phase] || cyc.phase;
       cardMode.appendChild($('div',{style:{fontSize:'11px',color:'#8b5cf6',marginTop:'4px',fontWeight:600}},'🔁 '+cyc.typeLabel+' — '+phaseLbl));
       // ── Frise du cycle 3:1 : où j'en suis dans le bloc ──
-      const wk = moteurCycleWeek();
-      const etapes = [{k:1,l:'S1',s:'Léger'},{k:2,l:'S2',s:'Modéré'},{k:3,l:'S3',s:'Pic'},{k:4,l:'S4',s:'Déload'}];
+      const wk = cyc.type==='reconstruction' ? -1 : moteurCycleWeek();
+      const etapes = cyc.type==='reconstruction' ? [] : [{k:1,l:'S1',s:'Léger'},{k:2,l:'S2',s:'Modéré'},{k:3,l:'S3',s:'Pic'},{k:4,l:'S4',s:'Déload'}];
       const frise = $('div',{style:{display:'flex',gap:'4px',marginTop:'8px'}});
       etapes.forEach(e=>{
         const cur = (e.k === wk) && !cyc.manuel;
@@ -11100,7 +11373,7 @@ function moteurRelevantQualities(){
   if(!info) return null;
   if(info.type === 'force') return ['force_max'];
   if(info.type === 'puissance') return ['alactique','repetition_puissance'];
-  if(info.type === 'prep_tests' || info.type === 'semaine_tests') return ['force_max'];
+  if(info.type === 'prep_tests' || info.type === 'semaine_tests' || info.type === 'reconstruction') return ['force_max'];
   return null;
 }
 function moteurSessionRelevant(session){

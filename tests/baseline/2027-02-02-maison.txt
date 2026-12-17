@@ -1,0 +1,836 @@
+
+#### VO2 INTROUVABLE
+#### Z2 cursor=pointer
+🏋️ Z2
+⚙️ Configurer la Z2
+Modalité
+🚴 Vélo
+🏃 Course
+🪢 Corde
+🔔 Swing
+Durée (min)
+15
+20
+25
+30
+35
+40
+45
+50
+60
+Format
+Continu
+30/30
+40/20
+4 marche/1 course
+3 marche/2 course
+▶ Vélo · 20 min · continu — zone 130-150 bpm
+Z2 — BASE AÉROBIE. Le socle : c'est elle qui améliore la récupération et rend le reste soutenable. PILOTAGE : respiration nasale EN PREMIER, puissance et FC en repères de suivi. ⚠ Constat 18-19/08 : nasal confortable à 68-75 W alors que la grille Coggan place la Z2 à 49-66 W. NE PAS brider la puissance tant que la nasale est aisée — soit le FTP de 88 W est sous-estimé, soit la grille ne colle pas à ce profil. C'est la respiration qui tranche, pas le tableau.
+
+#### Portage 2 INTROUVABLE
+#### FB1 cursor=pointer
+🏋️ FB1
+⚡ PRIMING — NE PAS FATIGUER
+Échauffement général — corde à sauter
+3-5 min, allure facile
+optionnel
+?
+Déplacements JJB au sol (shrimp + butt scoot)
+optionnel
+?
+CARs Épaule
+optionnel
+?
+CARs Hanche
+optionnel
+?
+⏱ Séance minimum (~25 min)
+Journée chargée ? 4 exercices clés au lieu de la séance complète.
+●
+KB Swing 2 bras — alactique
+Lancer horizontal
+Lancer rotationnel
+Pseudo lancer élastique
+KB swing explosif
+Pompe explosive
+?
+RAPPEL PUISSANCE (OPTIONNEL)
+FORMAT
+2-3×3-5
+REPOS
+⏱ 2min
+RPE CIBLE
+vitesse max · récup complète
+kg (KB)
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Zercher squat
+Zercher
+Trap bar (squat haut)
+Presse à jambes (2j)
+?
+SQUAT
+FORMAT
+Test 3RM (jamais 1RM)
+REPOS
+⏱ 5min
+TEMPO
+3-1-X-1
+RPE CIBLE
+9-10
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Chin-ups (prise supination)
+?
+TIRAGE VERTICAL LESTE
+FORMAT
+Test max reps strict — pull-ups (pronation)
+REPOS
+⏱ 3min
+RPE CIBLE
+9-10
+kg lesté (PDC de base)
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+DB Bench incliné
+?
+PUSH INCLINE VOLUME
+FORMAT
+3×8-12
+REPOS
+⏱ 2min
+RPE CIBLE
+RPE 7-8 · RIR 2-3
+kg/main
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Romanian Deadlift (RDL)
+RDL
+Good morning
+Good morning élastique
+DL trap bar
+?
+HINGE VOLUME
+FORMAT
+2×5 @RIR 3 — volume minimal, le jour est aux tests
+REPOS
+⏱ 3min
+RPE CIBLE
+6
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+Row bûcheron
+?
+TIRAGE HORIZONTAL
+FORMAT
+4×8-12, RIR 2
+REPOS
+⏱ 90s
+TEMPO
+2-1-1-0
+RPE CIBLE
+RPE 8
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
+Set 4
++Série
+●
+Copenhagen adductor
+?
+ADDUCTEUR PROPHYLAXIE (OPTIONNEL)
+FORMAT
+2×8-10/côté
+REPOS
+⏱ 1min
+RPE CIBLE
+5/10
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+Rotation externe élastique
+?
+PROPHYLAXIE EPAULE
+FORMAT
+2×12/côté
+REPOS
+⏱ 1min
+RPE CIBLE
+5/10
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+Face Pull élastique
+?
+PROPHYLAXIE EPAULE (OPTIONNEL)
+FORMAT
+3×15
+REPOS
+⏱ 1min
+RPE CIBLE
+5/10
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+TRX leg curl BFR
+TRX leg curl BFR
+Leg curl machine BFR
+Nordic curl
+?
+ISCHIOS (BFR) (OPTIONNEL)
+FORMAT
+BFR 30-15-15-15
+REPOS
+⏱ 30s
+RPE CIBLE
+charge légère 20-30% · échec sur les dernières
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Air squat BFR
+Air squat BFR
+Leg extension BFR
+?
+FINISHER BFR JAMBES 2 (OPTIONNEL)
+FORMAT
+BFR 30-15-15-15
+REPOS
+⏱ 30s
+RPE CIBLE
+charge légère 20-30% · échec sur les dernières
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Pallof press élastique
+Pallof press
+Pallof half-kneeling
+Pallof appui décalé
+?
+ANTI-ROTATION
+FORMAT
+3×10-12/côté
+REPOS
+enchaîné
+RPE CIBLE
+contrôle
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Dragon flag
+Hardstyle plank
+Roue abdominale
+Dragon flag
+Hollow hold
+?
+ANTI EXTENSION FINISHER
+FORMAT
+3×5-6 (dragon flag) · 3×10-20 s (hardstyle) · 3×20-30 s (hollow)
+REPOS
+enchaîné
+RPE CIBLE
+contrôle
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Nuque ISO élastique (4 directions)
+?
+COU OPTIONNEL (OPTIONNEL)
+FORMAT
+2×4 dir.×9-10s
+REPOS
+⏱ 60s
+RPE CIBLE
+5/10
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+
+#### Z2 long cursor=pointer
+🏋️ Z2 long
+⚙️ Configurer la Z2
+Modalité
+🚴 Vélo
+🏃 Course
+🪢 Corde
+🔔 Swing
+Durée (min)
+30
+45
+60
+75
+90
+105
+120
+Format
+Continu
+30/30
+40/20
+4 marche/1 course
+3 marche/2 course
+▶ Vélo · 20 min · continu — zone 130-150 bpm
+Z2 LONGUE — volume aérobie de fond. C'est la DURÉE qui compte, pas l'intensité. Support de la mesure de DÉRIVE CARDIAQUE (découplage Pw:Hr) : intensité la plus CONSTANTE possible sur toute la séance, sinon la mesure n'est pas exploitable. Repères obtenus : −1,7 % (18/08) et +2,6 % (19/08) = base aérobie qui tient. <5 % = solide.
+
+#### Portage 1 INTROUVABLE
+#### AGT INTROUVABLE
+#### Seuil cursor=pointer
+🏋️ Seuil
+⏱ Séance minimum (~25 min)
+Journée chargée ? 4 exercices clés au lieu de la séance complète.
+●
+Vélo (Z2 / seuil / VO2max, capteur puissance)
+?
+SEUIL BLOC
+Vélo
+Course
+S1
+S2
+S3
+S4
+S5
+S6
+S7
+S8
+FORMAT
+S1 · vélo · (2×) 4-12-4 min
+REPOS
+⏱ 2 min
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+
+#### FB2 cursor=pointer
+🏋️ FB2
+⚡ PRIMING — NE PAS FATIGUER
+Échauffement général — corde à sauter
+3-5 min, allure facile
+optionnel
+?
+Déplacements JJB au sol (shrimp + butt scoot)
+optionnel
+?
+CARs Épaule
+optionnel
+?
+CARs Hanche
+optionnel
+?
+⏱ Séance minimum (~25 min)
+Journée chargée ? 4 exercices clés au lieu de la séance complète.
+●
+Lancer horizontal med ball (chest pass / single-arm)
+Lancer horizontal
+Lancer rotationnel
+Pseudo lancer élastique
+KB swing explosif
+Pompe explosive
+?
+RAPPEL PUISSANCE (OPTIONNEL)
+FORMAT
+2-3×3-5
+REPOS
+⏱ 2 min
+RPE CIBLE
+vitesse max · récup complète
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Soulevé de terre trap bar
+RDL
+Good morning
+Good morning élastique
+DL trap bar
+?
+HINGE LOURD
+FORMAT
+Test 3RM (jamais 1RM) — instrument différent du RDL, nouvelle série de mesure
+REPOS
+⏱ 5min
+RPE CIBLE
+9-10
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Bench plat barre
+?
+PUSH HORIZONTAL PRINCIPAL
+FORMAT
+Test 3RM (jamais 1RM)
+REPOS
+⏱ 5min
+RPE CIBLE
+9-10
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Bulgarian Split Squat
+Bulgarian
+Presse une jambe
+Presse à jambes (1j, guidée)
+Split squat surélevé
+?
+UNILATÉRAL
+FORMAT
+3×8-10/j
+REPOS
+⏱ 2min
+TEMPO
+3-1-X-1
+RPE CIBLE
+RPE 7-8 · RIR 2-3
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Pull-ups (prise pronation)
+?
+TIRAGE VERTICAL VOLUME
+FORMAT
+2×5 @RIR 3 — volume minimal, le jour est aux tests
+REPOS
+⏱ 2 min
+RPE CIBLE
+6
+kg lesté (PDC de base)
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+Militaire barre (strict press)
+?
+PUSH VERTICAL PRINCIPAL (OPTIONNEL)
+FORMAT
+2×5 @RIR 3 — volume minimal, le jour est aux tests
+REPOS
+⏱ 3min
+RPE CIBLE
+6
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+Copenhagen adductor
+?
+ADDUCTEUR PROPHYLAXIE (OPTIONNEL)
+FORMAT
+2×8-10/côté
+REPOS
+⏱ 1min
+RPE CIBLE
+5/10
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+Rotation externe élastique
+?
+PROPHYLAXIE ROTATION EXT (OPTIONNEL)
+FORMAT
+2×12/côté
+REPOS
+⏱ 1min
+RPE CIBLE
+5/10
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+Face Pull élastique
+?
+PROPHYLAXIE EPAULE
+FORMAT
+3×15
+REPOS
+⏱ 1min
+RPE CIBLE
+5/10
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Extension triceps DB · BFR
+?
+FINISHER BFR BRAS (OPTIONNEL)
+FORMAT
+BFR 30-15-15-15
+REPOS
+⏱ 30s
+RPE CIBLE
+charge légère 20-30% · échec sur les dernières
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Curl biceps DB · BFR
+?
+FINISHER BFR BRAS 2 (OPTIONNEL)
+FORMAT
+BFR 30-15-15-15
+REPOS
+⏱ 30s
+RPE CIBLE
+charge légère 20-30% · échec sur les dernières
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Dragon flag
+Hardstyle plank
+Roue abdominale
+Dragon flag
+Hollow hold
+?
+ANTI EXTENSION FINISHER
+FORMAT
+3×5-6 (dragon flag) · 3×10-20 s (hardstyle) · 3×20-30 s (hollow)
+REPOS
+enchaîné
+RPE CIBLE
+contrôle
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Russian twist
+Bridge rotation
+Rotation GHD
+Rotation fente bulgare
+Russian twist
+Landmine twist
+Chop/lift contrôlé
+?
+ROTATION PUISSANCE
+FORMAT
+3×10-20s
+REPOS
+enchaîné
+RPE CIBLE
+contrôle
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Nuque ISO élastique (4 directions)
+?
+COU OPTIONNEL (OPTIONNEL)
+FORMAT
+2×4 dir.×9-10s
+REPOS
+⏱ 60s
+RPE CIBLE
+5/10
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+
+#### FB3 cursor=pointer
+🏋️ FB3
+⚡ PRIMING — NE PAS FATIGUER
+CARs Épaule
+optionnel
+?
+⏱ Séance minimum (~25 min)
+Journée chargée ? 4 exercices clés au lieu de la séance complète.
+●
+Med ball rotationnel
+Lancer horizontal
+Lancer rotationnel
+Pseudo lancer élastique
+KB swing explosif
+Pompe explosive
+RAPPEL PUISSANCE
+FORMAT
+3×4/côté
+REPOS
+60-90 s
+RPE CIBLE
+vitesse max · récup complète
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Landmine press (unilatéral)
+?
+PUSH VERTICAL
+FORMAT
+3×8/bras
+REPOS
+90 s
+RPE CIBLE
+RIR 2-3
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Landmine row (Meadows / bûcheron)
+?
+TIRAGE HORIZONTAL
+FORMAT
+3×8-10/côté
+REPOS
+90 s
+RPE CIBLE
+RIR 2
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Pompes (poignées)
+?
+POMPES VOLUME
+FORMAT
+3×max-2 (gilet lesté quand > 20)
+REPOS
+90 s
+RPE CIBLE
+RIR 2
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Farmer carry
+?
+CARRY
+FORMAT
+4 × 40 m
+REPOS
+90 s
+RPE CIBLE
+lourd, posture tenue
+kg/main
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
+Set 4
++Série
+●
+Suitcase carry (unilatéral)
+?
+CARRY UNILATERAL
+FORMAT
+3 × 30 m/côté
+REPOS
+60 s
+RPE CIBLE
+aucune inclinaison
+kg/main (G en premier)
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Sandbag (getup, carry, to-shoulder)
+PORTAGE SANDBAG (OPTIONNEL)
+FORMAT
+3 × 40 m (bear hug / épaule)
+REPOS
+90 s
+RPE CIBLE
+encombrant, prise ingrate
+kg (poids de test MTI 45+)
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
++Série
+●
+Pneu (tirage / traction / retournés)
+?
+PNEU (OPTIONNEL)
+FORMAT
+4 × 20 m
+REPOS
+90 s
+RPE CIBLE
+sous SV1 — tenue, pas conditioning
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
+Set 3
+Set 4
++Série
+●
+Harnais de tête (iso puis dynamique)
+?
+COU
+FORMAT
+2 × 12-15 (flexion, extension)
+REPOS
+60 s
+RPE CIBLE
+5-6/10, lent
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+●
+Planche latérale (side plank)
+?
+PLANCHE LATERALE (OPTIONNEL)
+FORMAT
+2 × 30 s/côté
+REPOS
+⏱ 2 min
+RPE CIBLE
+contrôle
+kg
+reps
+RPE
+SÉRIES EFFECTUÉES:
+Set 1
+Set 2
++Série
+
+ERRS []

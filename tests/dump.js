@@ -12,7 +12,7 @@ const [file, dateISO, mode, outp] = process.argv.slice(2);
   await p.goto('file://' + require('path').resolve(file)); await p.waitForTimeout(700);
   for (const e of await p.$$('.nav-tab')) if ((await e.textContent()).includes('Sport')) { await e.click(); break; }
   await p.waitForTimeout(300); let all = '';
-  for (const nm of ['VO2','Z2','Portage 2','FB1','Z2 long','Portage 1','AGT','Seuil','FB2']) {
+  for (const nm of ['VO2','Z2','Portage 2','FB1','Z2 long','Portage 1','AGT','Seuil','FB2','FB3']) {
     let hit = null; for (const bt of await p.$$('button')) { const t = (await bt.textContent()).replace(/[✓•]/g,'').trim(); if (t === nm) { hit = bt; break; } }
     if (!hit) { all += '\n#### ' + nm + ' INTROUVABLE'; continue; }
     await hit.click(); await p.waitForTimeout(250);

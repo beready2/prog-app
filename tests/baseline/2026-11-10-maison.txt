@@ -539,7 +539,8 @@ Set 2
 Set 3
 +Série
 ●
-Good Morning élastique
+Leg curl (machine)
+Leg curl (machine)
 RDL — hors restriction
 Good morning
 Good morning élastique
@@ -547,7 +548,7 @@ DL trap bar — hors restriction
 substitué
 ?
 HINGE LOURD
-Remplace : Romanian Deadlift (RDL)
+Remplace : Soulevé de terre trap bar
 FORMAT
 Top set ×3
 REPOS
@@ -705,4 +706,5 @@ Set 1
 Set 2
 +Série
 
+#### FB3 INTROUVABLE
 ERRS []
